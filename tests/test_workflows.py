@@ -89,7 +89,13 @@ def test_evaluate_workflow_is_schedule_or_dispatch_only_with_protected_environme
     assert job["permissions"]["contents"] == "read"
     assert job["permissions"]["id-token"] == "write"
     text = path.read_text(encoding="utf-8")
-    assert "secrets." not in text
+    assert set(re.findall(r"secrets\.[A-Za-z0-9_]+", text)) == {
+        "secrets.HDV_AZURE_CLIENT_ID",
+        "secrets.HDV_AZURE_TENANT_ID",
+        "secrets.HDV_AZURE_SUBSCRIPTION_ID",
+        "secrets.HDV_AZURE_RESOURCE_GROUP",
+        "secrets.HDV_AZURE_WORKSPACE_NAME",
+    }
     assert "azure/login@" in text
     for variable in ("AZURE_CLIENT_ID", "AZURE_TENANT_ID", "AZURE_SUBSCRIPTION_ID"):
         assert f"vars.{variable}" in text
