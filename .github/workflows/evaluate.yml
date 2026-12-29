@@ -1,0 +1,121 @@
+# OIDC-authenticated evaluation workflow (Phase 5).
+#
+# Triggers: schedule and manual dispatch only. NEVER pull_request: OIDC jobs must not be
+# reachable from fork PRs. Azure/GitHub configuration is owner-managed (app registration
+# without client secret, environment-bound federated credential, workspace-scoped Reader
+# roles, environment variables). No Azure secrets are stored in this repository.
+name: evaluate
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evaluate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    name: OIDC evaluation and sanitized coverage report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: hdv-evaluate
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install hash-locked dependencies
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-dev.txt
+
+      - name: Validate detection content
+        run: python tools/validate_content.py
+
+      - name: Unit tests
+        run: python -m pytest -q -p no:cacheprovider tests
+
+      - name: Azure login (OIDC, no client secret)
+        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Read-only workspace access check
+        env:
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_WORKSPACE_NAME: ${{ vars.AZURE_WORKSPACE_NAME }}
+        run: |
+          set -euo pipefail
+          # Output is suppressed: identifiers stay out of workflow logs.
+          url="https://management.azure.com/subscriptions/${AZURE_SUBSCRIPTION_ID}"
+          url+="/resourceGroups/${AZURE_RESOURCE_GROUP}/providers"
+          url+="/Microsoft.OperationalInsights/workspaces/${AZURE_WORKSPACE_NAME}"
+          url+="?api-version=2022-10-01"
+          az rest --method get --output none --url "${url}"
+          echo "workspace read access: OK"
+
+      - name: Generate sanitized coverage report
+        env:
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_WORKSPACE_NAME: ${{ vars.AZURE_WORKSPACE_NAME }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=validator python - <<'PY'
+          import os
+          from pathlib import Path
+
+          from hdv.content import load_catalog
+          from hdv.reports import ReportGenerator
+          from hdv.storage import SqliteRepository
+
+          root = Path.cwd()
+          tmp_db = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "hdv-ci.sqlite3"
+          repo = SqliteRepository(tmp_db)
+          redact = [
+              os.environ.get(name, "")
+              for name in (
+                  "AZURE_TENANT_ID",
+                  "AZURE_SUBSCRIPTION_ID",
+                  "AZURE_RESOURCE_GROUP",
+                  "AZURE_WORKSPACE_NAME",
+              )
+          ]
+          generator = ReportGenerator(repo, load_catalog(root), redact=redact)
+          out = Path("reports/output")
+          paths = generator.write_report(out)
+          for path in (paths.markdown, paths.html, paths.attack_layer):
+              text = path.read_text(encoding="utf-8")
+              for value in redact:
+                  if value and value in text:
+                      raise SystemExit(f"redaction check failed for {path.name}")
+          print(f"report={paths.markdown}")
+          print(f"report={paths.html}")
+          print(f"attack_layer={paths.attack_layer}")
+          PY
+
+      - name: Upload sanitized coverage report
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: hdv-coverage-report
+          path: reports/output/
+          if-no-files-found: error
+          retention-days: 14
