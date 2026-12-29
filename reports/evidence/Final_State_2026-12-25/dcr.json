@@ -1,0 +1,37 @@
+{
+  "name": "dcr-wec22-forwarded-4728",
+  "location": "francecentral",
+  "provisioningState": "Succeeded",
+  "dataSources": {
+    "windowsEventLogs": [
+      {
+        "streams": [
+          "Microsoft-Event"
+        ],
+        "xPathQueries": [
+          "ForwardedEvents!*[System[(EventID=4720 or EventID=4722 or EventID=4725 or EventID=4728 or EventID=4729 or EventID=4771)]]"
+        ],
+        "name": "eventLogsDataSource"
+      }
+    ]
+  },
+  "destinations": {
+    "logAnalytics": [
+      {
+        "name": "la-843104804",
+        "workspaceName": "law-hdv-lab-fr"
+      }
+    ]
+  },
+  "dataFlows": [
+    {
+      "streams": [
+        "Microsoft-Event"
+      ],
+      "destinations": [
+        "la-843104804"
+      ]
+    }
+  ],
+  "note": "Sanitized: immutableId, workspaceResourceId, workspaceId and subscription/resource-group IDs removed."
+}

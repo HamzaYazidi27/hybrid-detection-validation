@@ -1,0 +1,21 @@
+# Copy to lab.tfvars and enter the IDs from the lab subscription in the portal.
+subscription_id = ""
+tenant_id       = ""
+location        = "westeurope" # Example. Use a region available to your subscription.
+workspace_name  = "law-hdv-lab-example"
+
+# Uncomment and edit to enable the budget alerts.
+# budget = {
+#   amount         = 10
+#   start_date     = "YYYY-MM-01T00:00:00Z" # Use the first day of the current UTC month.
+#   contact_emails = ["student@example.test"]
+# }
+
+enable_sentinel = false
+
+# Optional: use an additional workspace when the existing workspace is in a region
+# where Microsoft Sentinel is unavailable. Both workspaces share the lab budget.
+# sentinel_workspace = {
+#   name     = "law-hdv-lab-fr-example"
+#   location = "francecentral"
+# }

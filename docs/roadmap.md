@@ -10,7 +10,7 @@
 | 0 | Foundations: design, schemas, validator, safety core, CI | **In review (revision 2)** |
 | 1 | Azure foundation (Terraform; plan only until approved) | Not started |
 | 2 | Lab isolation, onboarding, telemetry, licensing gates | **In progress**: Module 2.1 package implemented (mock-tested, not run); 2.2–2.4 not started |
-| 3 | Detection engineering | Not started |
+| 3 | Detection engineering | **In progress**: DET-AD-001/002/003 deployed as Sentinel scheduled rules; remaining detections draft or blocked by licensing |
 | 4 | Validation engine | Not started (safety core done in Phase 0) |
 | 5 | CI/CD with OIDC and regression | Not started |
 | 6 | Post-MVP extensions | Not planned |
@@ -85,6 +85,12 @@ alerts tested.
 - watchlists for DCs and Entra Connect;
 - rule deployment from YAML (approved, manual);
 - verification of the Sentinel tactic mapping for ATT&CK's Stealth / Defense Impairment tactics.
+
+**Current state (2026-12-28):** DET-AD-001, DET-AD-002 and DET-AD-003 are `ready` and
+deployed as Scheduled analytics rules from their YAML definitions. DET-AD-002 has real 4769
+RC4 telemetry; DET-AD-001 has real 4662/4624 telemetry. The Entra/Azure/hybrid detections
+remain draft pending licensing or collection gates. Maturity stays **unvalidated** until
+Phase 4 evidence exists.
 
 **Exit criteria:** each detection fires on a documented manual reproduction. Status moves from
 `draft` to `ready`. Maturity stays **unvalidated** until Phase 4 evidence exists.

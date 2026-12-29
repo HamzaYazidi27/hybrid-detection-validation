@@ -1,0 +1,116 @@
+schema_version: "1.0"
+id: DET-ENTRA-002
+title: Privileged Entra ID role assigned
+description: >-
+  Detects assignment of a privileged Microsoft Entra ID role or ownership of an application or
+  service principal. AuditLogs export is not available on the Free lab tenant (LIC-001 FAIL),
+  so this detection is authored as a draft and is not deployed.
+version: 0.1.0
+status: draft
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: High
+domain: entra_id
+mitre:
+  tactics:
+    - Persistence
+    - PrivilegeEscalation
+  techniques:
+    - id: T1098.003
+      name: "Account Manipulation: Additional Cloud Roles"
+data_sources:
+  - table: AuditLogs
+    collection: entra_diagnostic_settings
+    notes: AuditLogs row count is 0; LIC-001 FAIL on Entra ID Free.
+prerequisites:
+  licensing:
+    - none
+  licensing_gates:
+    - LIC-001
+  other:
+    - >-
+      Blocked: LIC-001 failed (AuditLogs not exported on the Free lab tenant). Needs an Entra
+      ID P1/P2 licence or another verified AuditLogs source before deployment.
+rule:
+  kind: scheduled
+  sentinel_rule_id: a5fcbf37-2603-4daa-862e-b567abf318cd
+  query: |
+    let PrivilegedRoles = dynamic([
+        "Global Administrator",
+        "Privileged Role Administrator",
+        "Privileged Authentication Administrator",
+        "User Access Administrator",
+        "Application Administrator",
+        "Cloud Application Administrator",
+        "Conditional Access Administrator",
+        "Security Administrator",
+        "Exchange Administrator",
+        "SharePoint Administrator",
+        "Hybrid Identity Administrator",
+        "Partner Tier1 Support",
+        "Partner Tier2 Support"
+    ]);
+    AuditLogs
+    | where TimeGenerated > ago(1d)
+    | where OperationName in~ (
+        "Add member to role",
+        "Add eligible member to role",
+        "Add app role assignment to service principal",
+        "Add app role assignment grant to user",
+        "Add owner to application",
+        "Add owner to service principal")
+    | where Result =~ "success"
+    | extend Actor = coalesce(
+        tostring(InitiatedBy.user.userPrincipalName),
+        tostring(InitiatedBy.app.displayName),
+        "unknown")
+    | extend TargetName = tostring(TargetResources[0].displayName)
+    | extend TargetId = tostring(TargetResources[0].id)
+    | extend ModifiedProperties = tostring(TargetResources[0].modifiedProperties)
+    | where OperationName !in~ ("Add member to role", "Add eligible member to role")
+        or ModifiedProperties has_any (PrivilegedRoles)
+    | project TimeGenerated, OperationName, Category, Actor, TargetName, TargetId,
+        ModifiedProperties, CorrelationId
+  query_frequency: PT15M
+  query_period: P1D
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: FullName
+          column: Actor
+    - entity_type: CloudApplication
+      field_mappings:
+        - identifier: Name
+          column: TargetName
+  custom_details:
+    OperationName: OperationName
+    TargetId: TargetId
+    ModifiedProperties: ModifiedProperties
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Approved privileged role assignment made through PIM or a change ticket.
+    - Break-glass account activation or scheduled administrative onboarding.
+  exclusions:
+    - description: Non-privileged role assignments are filtered out for role-membership operations.
+      rationale: The rule focuses on privileged roles list in the query; broad auditing remains in AuditLogs.
+validation:
+  scenarios: []
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT45M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1098/003/
+  - https://learn.microsoft.com/entra/identity/monitoring-health/concept-audit-logs

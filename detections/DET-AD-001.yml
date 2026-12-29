@@ -1,0 +1,171 @@
+schema_version: "1.0"
+id: DET-AD-001
+title: DCSync replication by a non-DC principal or unattributed connector
+description: >-
+  Detects Active Directory replication requests (4662 on the domainDNS object with the
+  replication extended-right GUIDs) by principals that are not domain controllers, or by the
+  Entra Connect connector account from a source that is not SYNC01. Source attribution joins
+  each request to a 4624 LogonType 3 event on the same computer and logon ID. Watchlists
+  HDV_DomainControllers and HDV_EntraConnect hold the expected principals; nothing is
+  hard-coded. Telemetry 4662/4624 is forwarded by WEC22/AMA into the Event table through the
+  DCR ForwardedEvents filters. Real 4662/4624 traffic was observed on 2026-12-28 and the rule
+  is linked to SCN-AD-001 for validation.
+version: 0.1.0
+status: ready
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: High
+domain: active_directory
+mitre:
+  tactics:
+    - CredentialAccess
+  techniques:
+    - id: T1003.006
+      name: "OS Credential Dumping: DCSync"
+data_sources:
+  - table: Event
+    collection: ama_windows_event_log
+    event_ids:
+      - 4662
+      - 4624
+    notes: >-
+      Current lab path is WEC22/AMA into Event. The DCR ForwardedEvents XPath filters were
+      extended on 2026-12-28 with 4662 domainDNS and 4624 LogonType 3 while preserving the
+      existing six-ID filter.
+  - table: SecurityEvent
+    collection: ama_windows_security_events
+    event_ids:
+      - 4662
+      - 4624
+    notes: Direct AMA path (Tier 0 subscription only); table is empty in the current lab.
+  - table: WindowsEvent
+    collection: ama_wef_forwarded_events
+    event_ids:
+      - 4662
+      - 4624
+    notes: WEF WindowsEvent fallback shape; table is empty in the current lab.
+prerequisites:
+  licensing:
+    - none
+  audit_policy:
+    - "DS Access → Audit Directory Service Access: Success (4662 via domain root SACL)"
+    - "Logon/Logoff → Audit Logon: Success (4624 LogonType 3 source attribution)"
+    - "Security Options → Audit: Force audit policy subcategory settings … to override audit policy category settings: Enabled"
+  other:
+    - >-
+      Domain root SACL implemented on DC01 (Everyone Success, This object only, extended rights
+      DS-Replication-Get-Changes, DS-Replication-Get-Changes-All,
+      DS-Replication-Get-Changes-In-Filtered-Set).
+    - >-
+      WEF subscription on WEC22 and DCR dcr-wec22-forwarded-4728 include 4662 domainDNS and
+      4624 LogonType 3 filters, preserving the existing six-ID XPath.
+    - >-
+      HDV_DomainControllers is populated with DC01 (SearchKey = computer-account SID, HostName
+      DC01, IpAddress 172.27.60.10); HDV_EntraConnect has ConnectorSid, SyncIps and LabEgressIps.
+    - >-
+      Expected live behavior: expected_connector rows from SYNC01 do not alert; a small number
+      of connector_unattributed Medium rows may alert while older connector logon sessions
+      predate the 4624 collection window (design section 4), without changing the query logic.
+rule:
+  kind: scheduled
+  sentinel_rule_id: d8f7e449-3397-47bf-9f47-bc8ceb660ccf
+  query: |
+    let ReplicationGuids = dynamic([
+        "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",
+        "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+        "89e95b76-444d-4c62-991a-0facbeda640c"
+    ]);
+    let SecretGuids = dynamic([
+        "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+        "89e95b76-444d-4c62-991a-0facbeda640c"
+    ]);
+    let DcSids = _GetWatchlist("HDV_DomainControllers")
+        | project Sid = tostring(SearchKey);
+    let Connect = _GetWatchlist("HDV_EntraConnect")
+        | project ConnectorSid = tostring(ConnectorSid), RawSyncIps = tostring(SyncIps)
+        | extend SyncIps = iff(isempty(RawSyncIps), dynamic([]), todynamic(RawSyncIps))
+        | project ConnectorSid, SyncIps;
+    let Events = HDV_NormalizeWindowsEvent();
+    let Replication = Events
+        | where TimeGenerated > ago(20m)
+        | where EventID == 4662 and AccessMask == "0x100"
+        | where ObjectType has "19195a5b-6da0-11d0-afd3-00c04fd930c9"
+        | where Properties has_any (ReplicationGuids)
+        | where SubjectUserSid !in (DcSids)
+        | extend RequestsSecrets = Properties has_any (SecretGuids)
+        | project ReplicationTime = TimeGenerated, Computer, SubjectUserSid,
+            SubjectUserName, SubjectLogonId, RequestsSecrets;
+    let Logons = Events
+        | where TimeGenerated > ago(1d)
+        | where EventID == 4624 and LogonType == 3
+        | summarize arg_max(TimeGenerated, IpAddress) by Computer, TargetLogonId
+        | project Computer, TargetLogonId, SourceIp = IpAddress;
+    Replication
+    | join kind=leftouter Logons on Computer, $left.SubjectLogonId == $right.TargetLogonId
+    | join kind=leftouter Connect on $left.SubjectUserSid == $right.ConnectorSid
+    | extend Source = iff(isempty(SourceIp), "unresolved", SourceIp)
+    | extend Classification = case(
+        isnotempty(ConnectorSid) and array_index_of(SyncIps, SourceIp) >= 0, "expected_connector",
+        isnotempty(ConnectorSid) and Source == "unresolved", "connector_unattributed",
+        isnotempty(ConnectorSid), "connector_unexpected_source",
+        RequestsSecrets, "dcsync",
+        "replication_without_secrets")
+    | where Classification in ("dcsync", "connector_unexpected_source", "connector_unattributed")
+    | extend Severity = case(
+        Classification == "connector_unattributed", "Medium",
+        "High")
+    | project ReplicationTime, Computer, SubjectUserName, SubjectUserSid, Source,
+        RequestsSecrets, Classification, Severity
+  query_frequency: PT10M
+  query_period: P1D
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: Name
+          column: SubjectUserName
+        - identifier: Sid
+          column: SubjectUserSid
+    - entity_type: Host
+      field_mappings:
+        - identifier: HostName
+          column: Computer
+  custom_details:
+    Source: Source
+    RequestsSecrets: RequestsSecrets
+    Classification: Classification
+    Severity: Severity
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Domain controller-to-domain controller replication when HDV_DomainControllers is incomplete or stale.
+    - Expected Entra Connect Password Hash Sync from SYNC01 when HDV_EntraConnect or SyncIps is stale.
+    - >-
+      connector_unattributed (Medium) when the connector's 4624 network logon predates the
+      1-day logon lookback or was not collected (initial collection window or WEF gap).
+    - Other approved replication or backup tools granted replication rights outside the watchlists.
+  exclusions:
+    - description: Subjects listed in HDV_DomainControllers are excluded as DC-to-DC replication.
+      rationale: Only DC computer-account SIDs are allowed; computer accounts in general are not excluded.
+    - description: Connector requests whose resolved source IP is in HDV_EntraConnect.SyncIps are excluded.
+      rationale: Expected Password Hash Sync from SYNC01; requests from any other or unresolved source still alert.
+validation:
+  scenarios:
+    - SCN-AD-001
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT45M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1003/006/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4662

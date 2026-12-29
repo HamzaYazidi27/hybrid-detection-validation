@@ -1,0 +1,93 @@
+schema_version: "1.0"
+id: DET-ENTRA-001
+title: Credential added to an application or service principal
+description: >-
+  Detects a new client secret or certificate added to an application or service principal.
+  AuditLogs export is not available on the Free lab tenant (LIC-001 FAIL), so this detection
+  is authored as a draft and is not deployed.
+version: 0.1.0
+status: draft
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: High
+domain: entra_id
+mitre:
+  tactics:
+    - Persistence
+    - PrivilegeEscalation
+  techniques:
+    - id: T1098.001
+      name: "Account Manipulation: Additional Cloud Credentials"
+data_sources:
+  - table: AuditLogs
+    collection: entra_diagnostic_settings
+    notes: AuditLogs row count is 0; LIC-001 FAIL on Entra ID Free.
+prerequisites:
+  licensing:
+    - none
+  licensing_gates:
+    - LIC-001
+  other:
+    - >-
+      Blocked: LIC-001 failed (AuditLogs not exported on the Free lab tenant). Needs an Entra
+      ID P1/P2 licence or another verified AuditLogs source before deployment.
+rule:
+  kind: scheduled
+  sentinel_rule_id: bf40068a-9e9b-4af9-b2a6-71b27df68c52
+  query: |
+    AuditLogs
+    | where TimeGenerated > ago(1d)
+    | where OperationName has_any ("Add service principal credentials", "Certificates and secrets management")
+    | where Result =~ "success"
+    | extend Actor = coalesce(
+        tostring(InitiatedBy.user.userPrincipalName),
+        tostring(InitiatedBy.app.displayName),
+        "unknown")
+    | extend TargetName = tostring(TargetResources[0].displayName)
+    | extend TargetId = tostring(TargetResources[0].id)
+    | extend ModifiedProperties = tostring(TargetResources[0].modifiedProperties)
+    | project TimeGenerated, OperationName, Category, Actor, TargetName, TargetId,
+        ModifiedProperties, CorrelationId
+  query_frequency: PT15M
+  query_period: P1D
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: FullName
+          column: Actor
+    - entity_type: CloudApplication
+      field_mappings:
+        - identifier: Name
+          column: TargetName
+  custom_details:
+    OperationName: OperationName
+    TargetId: TargetId
+    ModifiedProperties: ModifiedProperties
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Planned secret or certificate rotation performed by an administrator.
+    - Application onboarding or automation that creates credentials during an approved change.
+  exclusions:
+    - description: Only successful audit events are selected.
+      rationale: Failed credential additions do not grant access; failed attempts remain visible in AuditLogs for hunting.
+validation:
+  scenarios: []
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT45M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+  - https://learn.microsoft.com/entra/identity/monitoring-health/concept-audit-logs

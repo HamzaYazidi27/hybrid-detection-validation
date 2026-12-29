@@ -1,0 +1,107 @@
+schema_version: "1.0"
+id: DET-HYB-001
+title: Entra Connect application signs in from a non-lab IP
+description: >-
+  Detects a successful service principal sign-in for the Entra Connect application from an
+  IP address that is not in the HDV_EntraConnect watchlist LabEgressIps column. The query
+  intentionally emits nothing while LabEgressIps is empty as a fail-closed guard; the
+  watchlist now contains the observed SYNC01 egress IP. The detection remains draft until a
+  validation scenario is run.
+version: 0.1.0
+status: draft
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: Medium
+domain: hybrid_identity
+mitre:
+  tactics:
+    - DefenseEvasion
+    - InitialAccess
+    - Persistence
+    - PrivilegeEscalation
+  techniques:
+    - id: T1078.004
+      name: "Valid Accounts: Cloud Accounts"
+data_sources:
+  - table: AADServicePrincipalSignInLogs
+    collection: entra_diagnostic_settings
+    notes: >-
+      Two successful rows for the Connect app exist in law-hdv-lab-fr (LIC-003 empirical PASS,
+      2026-12-28). Export requires the Entra diagnostic setting category.
+prerequisites:
+  licensing:
+    - none
+  licensing_gates:
+    - LIC-003
+  other:
+    - >-
+      LIC-003 empirical test passed on Free (2 AADServicePrincipalSignInLogs rows for the
+      Connect app), but the licensing matrix gate remains unresolved until updated.
+    - >-
+      HDV_EntraConnect.LabEgressIps is populated (2026-12-28) with the observed SYNC01 public
+      egress IP; SyncIps and ConnectorSid remain populated.
+    - The detection remains draft until a validation scenario is run.
+rule:
+  kind: scheduled
+  sentinel_rule_id: c4430503-93c0-450f-ab05-de8f59a337bb
+  query: |
+    let ConnectApp = _GetWatchlist("HDV_EntraConnect")
+        | project ConnectAppId = tostring(ConnectAppId),
+            RawLabEgressIps = tostring(LabEgressIps)
+        | extend LabEgressIps = iff(isempty(RawLabEgressIps), dynamic([]), todynamic(RawLabEgressIps))
+        | project ConnectAppId, LabEgressIps;
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(1d)
+    | join kind=inner ConnectApp on $left.AppId == $right.ConnectAppId
+    | where array_length(LabEgressIps) > 0
+    | where array_index_of(LabEgressIps, tostring(IPAddress)) < 0
+    | where tostring(ResultType) == "0"
+    | project TimeGenerated, ServicePrincipalName, AppId, IPAddress, Location,
+        ResourceDisplayName, ResultType, OperationName
+  query_frequency: PT15M
+  query_period: P1D
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: CloudApplication
+      field_mappings:
+        - identifier: AppId
+          column: AppId
+        - identifier: Name
+          column: ServicePrincipalName
+    - entity_type: IP
+      field_mappings:
+        - identifier: Address
+          column: IPAddress
+  custom_details:
+    Location: Location
+    ResourceDisplayName: ResourceDisplayName
+    OperationName: OperationName
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Legitimate Entra Connect sign-in from a new lab egress IP (FW01 WAN failover or ISP change).
+    - An administrator adding the new egress IP to LabEgressIps after an approved change.
+  exclusions:
+    - description: Sign-ins from IPs listed in HDV_EntraConnect.LabEgressIps are excluded.
+      rationale: Only the approved lab egress range should produce Connect sign-ins.
+    - description: Rule is silent while LabEgressIps is empty.
+      rationale: Avoids alerting on every sign-in before the allow-list is populated.
+validation:
+  scenarios: []
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT45M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+  - https://learn.microsoft.com/entra/identity/monitoring-health/concept-sign-ins

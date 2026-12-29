@@ -86,6 +86,7 @@ docs/               Architecture, network, DCSync design, threat model, safety, 
 | [Hybrid identity](docs/hybrid-identity.md) | Entra Connect Sync design; Cloud Sync alternative |
 | [Cost & licensing](docs/cost-and-licensing.md) | Cost model, trial plan, portal vs export, licensing gates |
 | [Roadmap](docs/roadmap.md) | Phases, gates, exit criteria, MVP definition of done |
+| [Validation runs](docs/runbooks/validation-runs.md) | Execution runbook: hosts, commands, run IDs, expected outputs, sweep |
 | [ADRs](docs/adr/README.md) | Architecture decision records |
 
 ## Local validation

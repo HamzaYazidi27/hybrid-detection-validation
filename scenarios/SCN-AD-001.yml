@@ -1,0 +1,74 @@
+schema_version: "1.0"
+id: SCN-AD-001
+title: Replicate directory changes from a non-DC lab principal
+description: >-
+  Grants a dedicated lab account the replication extended rights on the domain root and performs
+  a DCSync-style replication request from WEC22 against DC01. The temporary rights and any test
+  artefacts are removed after the run. Requires explicit manual approval.
+version: 0.1.0
+status: reviewed
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+domain: active_directory
+mitre:
+  techniques:
+    - id: T1003.006
+      name: "OS Credential Dumping: DCSync"
+target:
+  component: DC01
+  execution_host: WEC22
+executor:
+  type: powershell
+  script: scenarios/scripts/ad/Invoke-LabDcsync.ps1
+  arguments: ["-ReplicationAccount", "{replication_account}"]
+  timeout: PT10M
+  elevation_required: false
+inputs:
+  replication_account:
+    description: Dedicated non-privileged lab account temporarily granted replication rights.
+    type: string
+run_marker:
+  placement: none
+safety:
+  impact: high
+  destructive: false
+  reversible: true
+  requires_manual_approval: true
+  allowed_environments:
+    - lab
+  preconditions:
+    - The runner confirms the AD domain and DC01 match the local inventory.
+    - The replication account is a dedicated lab account and is not a production or privileged identity.
+    - Temporary replication rights are removed by cleanup and verified by the sweep.
+required_permissions:
+  - plane: active_directory
+    permission: Temporary replication rights and DCSync request on the isolated lab domain only
+cleanup:
+  required: true
+  executor:
+    type: powershell
+    script: scenarios/scripts/ad/Remove-LabReplicationRights.ps1
+    arguments: ["-ReplicationAccount", "{replication_account}"]
+    timeout: PT5M
+    elevation_required: false
+  verification: Active Directory confirms the dedicated lab account no longer has replication rights on the domain root.
+  sweep:
+    executor:
+      type: powershell
+      script: scenarios/scripts/ad/Invoke-LabReplicationRightsSweep.ps1
+      arguments: ["-ReplicationAccount", "{replication_account}"]
+      timeout: PT5M
+      elevation_required: false
+    selector: Replication extended rights on the domain root for the dedicated lab account from any run, removed idempotently.
+expected_telemetry:
+  - table: Event
+    description: Security events 4662 on the domainDNS object and 4624 LogonType 3 on DC01 for the replication request.
+    event_ids:
+      - 4662
+      - 4624
+expected_detections:
+  - detection_id: DET-AD-001
+    expected_outcome: alert
+references:
+  - https://attack.mitre.org/techniques/T1003/006/

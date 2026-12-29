@@ -1,0 +1,21 @@
+{
+  "value": [
+    {
+      "name": "incident-1",
+      "properties": {
+        "incidentNumber": 42,
+        "title": "DET-AD-002 incident",
+        "severity": "Medium",
+        "status": "New",
+        "createdTimeUtc": "2026-12-28T10:06:00Z",
+        "lastModifiedTimeUtc": "2026-12-28T10:06:00Z",
+        "relatedAnalyticRuleIds": [
+          "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7"
+        ],
+        "alerts": [
+          {"alertId": "alert-123", "alertDisplayName": "DET-AD-002"}
+        ]
+      }
+    }
+  ]
+}

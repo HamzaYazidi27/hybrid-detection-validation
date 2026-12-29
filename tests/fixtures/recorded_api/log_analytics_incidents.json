@@ -1,0 +1,48 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "TimeGenerated",
+          "type": "datetime"
+        },
+        {
+          "name": "IncidentNumber",
+          "type": "int"
+        },
+        {
+          "name": "IncidentName",
+          "type": "string"
+        },
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "RelatedAnalyticRuleIds",
+          "type": "dynamic"
+        },
+        {
+          "name": "AlertIds",
+          "type": "dynamic"
+        },
+        {
+          "name": "Status",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "2026-12-28T10:06:00Z",
+          7,
+          "incident-1",
+          "DET-AD-002 incident",
+          "[\"e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7\"]",
+          "[\"alert-123\"]",
+          "New"
+        ]
+      ]
+    }
+  ]
+}

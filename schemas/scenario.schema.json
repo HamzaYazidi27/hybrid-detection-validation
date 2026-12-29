@@ -431,7 +431,7 @@
       "pattern": "^SCN-(AD|ENTRA|HYB|AZ)-[0-9]{3}$"
     },
     "component": {
-      "enum": ["DC01", "SYNC01", "WS01", "WEC01", "ENTRA_TENANT", "AZURE_SUBSCRIPTION"]
+      "enum": ["DC01", "SYNC01", "WS01", "WEC01", "WEC22", "ENTRA_TENANT", "AZURE_SUBSCRIPTION"]
     },
     "duration": {
       "type": "string",

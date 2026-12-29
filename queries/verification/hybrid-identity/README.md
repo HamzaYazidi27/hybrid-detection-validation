@@ -3,9 +3,12 @@
 KQL used to **verify** that Module 2.1 produces the expected telemetry. These are not detection
 rules (those live in `detections/`).
 
-> **Status:** none of these queries has been executed. The tables they read are created by
-> Modules 2.2–2.4. Column names follow Microsoft's published table schemas; any mismatch found
-> on the first run is fixed and recorded in the header (`status: executed <date>`).
+> **Status:** HYB-V01–V03 were executed against `law-hdv-lab-fr` on 2026-12-28. HYB-V01
+> returned 1 grouped row (2 successful Connect application sign-ins, 0 failures). HYB-V02 and
+> HYB-V03 ran clean with 0 rows because `AuditLogs` was still empty 61 minutes after the benign
+> change (LIC-001 FAIL); they do not validate a baseline. HYB-V04–V06 remain not executed
+> (SYNC01 WEF/AMA telemetry not onboarded). No column-name mismatch was found against the
+> workspace table schemas.
 
 | ID | Purpose | Table | Licensing gate |
 |---|---|---|---|

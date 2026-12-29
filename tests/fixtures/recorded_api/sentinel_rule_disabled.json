@@ -1,0 +1,9 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-lab/providers/Microsoft.OperationalInsights/workspaces/law-lab/providers/Microsoft.SecurityInsights/alertRules/e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+  "name": "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+  "properties": {
+    "displayName": "DET-AD-002 - Kerberos RC4 service ticket",
+    "enabled": false,
+    "severity": "Medium"
+  }
+}

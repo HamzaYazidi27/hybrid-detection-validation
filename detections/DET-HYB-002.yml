@@ -1,0 +1,103 @@
+schema_version: "1.0"
+id: DET-HYB-002
+title: Credential added to the Entra Connect application outside Connect rotation
+description: >-
+  Detects a client secret or certificate added to the Entra Connect application by an actor
+  other than the Connect application itself. AuditLogs export is not available on the Free lab
+  tenant (LIC-001 FAIL), so this detection is authored as a draft and is not deployed.
+version: 0.1.0
+status: draft
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: High
+domain: hybrid_identity
+mitre:
+  tactics:
+    - Persistence
+    - PrivilegeEscalation
+  techniques:
+    - id: T1098.001
+      name: "Account Manipulation: Additional Cloud Credentials"
+data_sources:
+  - table: AuditLogs
+    collection: entra_diagnostic_settings
+    notes: AuditLogs row count is 0; LIC-001 FAIL on Entra ID Free.
+prerequisites:
+  licensing:
+    - none
+  licensing_gates:
+    - LIC-001
+  other:
+    - >-
+      Blocked: LIC-001 failed (AuditLogs not exported on the Free lab tenant). Needs an Entra
+      ID P1/P2 licence or another verified AuditLogs source before deployment.
+    - >-
+      Target matching uses HDV_EntraConnect.ConnectAppId. Validate the AuditLogs TargetResources
+      id/displayName shape once AuditLogs data is available before relying on this rule.
+rule:
+  kind: scheduled
+  sentinel_rule_id: 6c47acef-375b-404f-85e8-e1bf1fa2b299
+  query: |
+    let Connect = _GetWatchlist("HDV_EntraConnect")
+        | project ConnectAppId = tostring(ConnectAppId);
+    AuditLogs
+    | where TimeGenerated > ago(1d)
+    | where OperationName has_any ("Add service principal credentials", "Certificates and secrets management")
+    | where Result =~ "success"
+    | extend Actor = coalesce(
+        tostring(InitiatedBy.user.userPrincipalName),
+        tostring(InitiatedBy.app.displayName),
+        "unknown")
+    | extend ActorAppId = tostring(InitiatedBy.app.appId)
+    | extend TargetName = tostring(TargetResources[0].displayName)
+    | extend TargetId = tostring(TargetResources[0].id)
+    | extend ModifiedProperties = tostring(TargetResources[0].modifiedProperties)
+    | join kind=inner Connect on $left.TargetId == $right.ConnectAppId
+    | where ActorAppId !in (ConnectAppId)
+    | project TimeGenerated, OperationName, Category, Actor, ActorAppId, TargetName,
+        TargetId, ModifiedProperties, CorrelationId
+  query_frequency: PT15M
+  query_period: P1D
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: FullName
+          column: Actor
+    - entity_type: CloudApplication
+      field_mappings:
+        - identifier: AppId
+          column: TargetId
+        - identifier: Name
+          column: TargetName
+  custom_details:
+    OperationName: OperationName
+    ActorAppId: ActorAppId
+    ModifiedProperties: ModifiedProperties
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Approved manual certificate rotation on SYNC01 by a Hybrid Identity Administrator.
+    - Connect automatic certificate rotation if the audit event attributes the actor to the Connect service principal instead of an appId.
+  exclusions:
+    - description: Events initiated by the Connect application appId are excluded.
+      rationale: Connect's own automatic credential rotation is expected; any other actor still alerts.
+validation:
+  scenarios: []
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT45M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+  - https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-password-hash-sync

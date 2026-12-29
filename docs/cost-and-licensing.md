@@ -88,12 +88,12 @@ matrix, together with the date and the tenant's licence state.
 
 | Gate | Question | Why it is open | Method | Result |
 |---|---|---|---|---|
-| LIC-001 | Can a Free tenant export **AuditLogs**? | The Entra integration page lists no licence requirement and the Sentinel connector flags only sign-in logs, but "Analyze activity logs with Log Analytics" lists a P1/P2 tenant as a prerequisite | Create a diagnostic setting with the AuditLogs category; make a benign directory change; query after 60 min | not run |
-| LIC-002 | Can a Free tenant export **non-interactive sign-ins**? | No statement found | Try to enable the category; record whether rows arrive | not run |
-| LIC-003 | Can a Free tenant export **service principal sign-ins**? | No statement found; needed for DET-HYB-001 | Enable the category; trigger a sync cycle; query for the Connect application | not run |
-| LIC-004 | Can a Free tenant export **managed identity sign-ins**? | No statement found | Try to enable the category | not run |
-| LIC-005 | Is **provisioning log** export possible without P1/P2? | Portal says No on Free; export inferred | Try to enable the category | not run |
-| LIC-006 | Is **Graph activity log** export possible without P1/P2? | Portal says No on Free; export inferred | Try to enable the category | not run |
+| LIC-001 | Can a Free tenant export **AuditLogs**? | The Entra integration page lists no licence requirement and the Sentinel connector flags only sign-in logs, but "Analyze activity logs with Log Analytics" lists a P1/P2 tenant as a prerequisite | Create a diagnostic setting with the AuditLogs category; make a benign directory change; query after 60 min | FAIL (2026-12-28): benign `jobTitle` change at 2026-12-27T23:06:31Z (Graph audit `Update user` at 23:06:32Z) absent from `AuditLogs` after 61 min (0 rows); `AADNonInteractiveUserSignInLogs` ingested in the same window |
+| LIC-002 | Can a Free tenant export **non-interactive sign-ins**? | No statement found | Try to enable the category; record whether rows arrive | PASS (2026-12-28): `AADNonInteractiveUserSignInLogs` enabled and populated (14 rows in last 24h, latest 2026-12-28T00:00:51Z, ResultType 0) |
+| LIC-003 | Can a Free tenant export **service principal sign-ins**? | No statement found; needed for DET-HYB-001 | Enable the category; trigger a sync cycle; query for the Connect application | PASS (2026-12-28): 2 successful `AADServicePrincipalSignInLogs` rows for Connect app (`ConnectSyncProvisioning_SYNC01_...`, ResultType 0, 2026-12-27T23:48:30Z and 23:49:03Z) |
+| LIC-004 | Can a Free tenant export **managed identity sign-ins**? | No statement found | Try to enable the category | BLOCKED (2026-12-28): `ManagedIdentitySignInLogs` category enabled, 0 rows in last 24h; no managed-identity activity to verify export |
+| LIC-005 | Is **provisioning log** export possible without P1/P2? | Portal says No on Free; export inferred | Try to enable the category | BLOCKED (2026-12-28): API and portal accepted `ProvisioningLogs` on Free (7 categories readback), but tenant has 0 provisioning events (`AADProvisioningLogs` 0 rows; Graph `/auditLogs/provisioning` 0 events), so delivery unverified |
+| LIC-006 | Is **Graph activity log** export possible without P1/P2? | Portal says No on Free; export inferred | Try to enable the category | FAIL (2026-12-28): API and portal accepted `MicrosoftGraphActivityLogs` on Free, but 0 rows after 60 min despite tenant Graph activity; Microsoft documents an Entra ID P1/P2 requirement for Graph activity logs |
 
 ### 4.3 Licensing gates in the MVP
 

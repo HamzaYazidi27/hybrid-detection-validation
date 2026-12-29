@@ -1,0 +1,77 @@
+schema_version: "1.0"
+id: SCN-AD-003
+title: Add a dedicated lab user to a watched AD group
+description: >-
+  Adds a dedicated low-privilege lab test user to a monitored lab test group through a
+  PowerShell scenario script on the lab network. The group is a watched group in the
+  HDV_PrivilegedADGroups watchlist. The membership is removed during cleanup and an
+  idempotent sweep verifies no membership remains.
+version: 0.1.0
+status: reviewed
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+domain: active_directory
+mitre:
+  techniques:
+    - id: T1098
+      name: "Account Manipulation"
+target:
+  component: DC01
+  execution_host: DC01
+executor:
+  type: powershell
+  script: scenarios/scripts/ad/Add-LabGroupMember.ps1
+  arguments: ["-GroupName", "{group_name}", "-MemberSamAccountName", "{member_sam}"]
+  timeout: PT5M
+  elevation_required: false
+inputs:
+  group_name:
+    description: Name of the watched lab test group from the local inventory; must be in HDV_PrivilegedADGroups.
+    type: string
+  member_sam:
+    description: sAMAccountName of the dedicated lab test user in the lab OU.
+    type: string
+run_marker:
+  placement: none
+safety:
+  impact: low
+  destructive: false
+  reversible: true
+  requires_manual_approval: false
+  allowed_environments:
+    - lab
+  preconditions:
+    - Runner pre-flight confirms the AD domain and DC01 match the local inventory.
+    - The target group is a dedicated lab test group listed in HDV_PrivilegedADGroups, never a production administrative group.
+    - The member is a dedicated lab user in the lab OU.
+required_permissions:
+  - plane: active_directory
+    permission: Delegated group-membership management on the watched lab test group only
+cleanup:
+  required: true
+  executor:
+    type: powershell
+    script: scenarios/scripts/ad/Remove-LabGroupMember.ps1
+    arguments: ["-GroupName", "{group_name}", "-MemberSamAccountName", "{member_sam}"]
+    timeout: PT2M
+    elevation_required: false
+  verification: Active Directory confirms the dedicated lab member is no longer in the watched group.
+  sweep:
+    executor:
+      type: powershell
+      script: scenarios/scripts/ad/Invoke-LabGroupMemberSweep.ps1
+      arguments: ["-MemberSamAccountName", "{member_sam}"]
+      timeout: PT2M
+      elevation_required: false
+    selector: Membership of the dedicated lab test user in watched groups from any run, removed idempotently.
+expected_telemetry:
+  - table: Event
+    description: Security event 4728 on DC01 for a group listed in HDV_PrivilegedADGroups.
+    event_ids:
+      - 4728
+expected_detections:
+  - detection_id: DET-AD-003
+    expected_outcome: alert
+references:
+  - https://attack.mitre.org/techniques/T1098/

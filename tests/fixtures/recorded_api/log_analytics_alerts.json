@@ -1,0 +1,45 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "TimeGenerated",
+          "type": "datetime"
+        },
+        {
+          "name": "SystemAlertId",
+          "type": "string"
+        },
+        {
+          "name": "AlertType",
+          "type": "string"
+        },
+        {
+          "name": "AlertName",
+          "type": "string"
+        },
+        {
+          "name": "AlertSeverity",
+          "type": "string"
+        },
+        {
+          "name": "ExtendedProperties",
+          "type": "dynamic"
+        }
+      ],
+      "rows": [
+        [
+          "2026-12-28T10:05:00Z",
+          "alert-123",
+          "12e81c91-1d71-4d55-b3af-bcae62470cbd_e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+          "DET-AD-002",
+          "Medium",
+          {
+            "TargetDescription": "HDV-run-1 DC01 svc-hdv-spn"
+          }
+        ]
+      ]
+    }
+  ]
+}

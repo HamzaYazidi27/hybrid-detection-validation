@@ -1,0 +1,39 @@
+# HDV Sentinel rule - query test over Stage 5 window (sanitized)
+
+Date (UTC): 2026-12-24T21:06Z
+Rule: HDV - Account lifecycle and security group change on DC01
+
+## Direct KQL test (rule predicate, Stage 5 window 20:38-20:50 UTC)
+
+Query:
+```kql
+Event
+| where TimeGenerated > datetime(2026-12-24T20:38:00Z) and TimeGenerated < datetime(2026-12-24T20:50:00Z)
+| where EventLog == "Security"
+| where Computer has "DC01"
+| where EventID in (4720, 4722, 4725, 4728, 4729, 4771)
+| project TimeGenerated, Computer, EventID, RenderedDescription
+| order by TimeGenerated asc
+```
+
+Matched rows: 5
+
+| TimeGenerated (UTC) | Computer | EventID |
+|---|---|---|
+| 2026-12-24T20:39:08.4591211Z | DC01.ad.hdv.test | 4720 |
+| 2026-12-24T20:42:47.7885003Z | DC01.ad.hdv.test | 4722 |
+| 2026-12-24T20:43:18.245175Z | DC01.ad.hdv.test | 4725 |
+| 2026-12-24T20:44:01.5617884Z | DC01.ad.hdv.test | 4728 |
+| 2026-12-24T20:44:31.223045Z | DC01.ad.hdv.test | 4729 |
+
+No row for 4771 in the table at test time (5/6 IDs). SIDs, account names and descriptions omitted from this sanitized file.
+
+## Live "test with current data" via ARM API
+
+- Endpoint: POST .../alertRules/{ruleId}/triggerRuleRun?api-version=2025-07-01-preview
+- Attempts with executionTimeUtc 2026-12-24T20:48:00Z, 21:05:30Z, 21:05:50Z, 21:05:55Z, 21:06:00Z all returned HTTP 400:
+  `{"errors":{"Properties.ExecutionTimeUtc":["The field ExecutionTimeUtc is invalid."]}}`
+- Therefore no triggered test run was created via API. Live scheduled evaluation every 5 minutes will not match the Stage 5 rows once they are older than the 10-minute query period; a fresh event (e.g. approved 4771 test) would be needed for a live incident.
+
+---
+SUPERSEDED: see Sentinel_Rule_Validation_Closeout_2026-12-25T1527Z_sanitized.md. The live "test with current data" failed, but a temporary P1D lookback on the scheduled rule produced a live alert and incident on 2026-12-25 (5 events), then the rule was reverted to PT5M/PT15M.

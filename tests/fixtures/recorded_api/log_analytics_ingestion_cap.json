@@ -1,0 +1,13 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {"name": "CapEvents", "type": "long"}
+      ],
+      "rows": [
+        [0]
+      ]
+    }
+  ]
+}

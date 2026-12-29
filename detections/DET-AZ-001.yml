@@ -1,0 +1,96 @@
+schema_version: "1.0"
+id: DET-AZ-001
+title: Diagnostic setting or data collection rule deleted or modified
+description: >-
+  Detects modifications or deletions of Azure diagnostic settings or data collection rules
+  (DCRs), which adversaries use to disable telemetry. The subscription diagnostic setting
+  diag-activity-hdv-lab exports the Administrative category to law-hdv-lab-fr; the detection
+  remains draft until a validation scenario is run.
+version: 0.1.0
+status: draft
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: High
+domain: azure_control_plane
+mitre:
+  tactics:
+    - DefenseEvasion
+  techniques:
+    - id: T1685.002
+      name: "Disable or Modify Tools: Disable or Modify Cloud Log"
+data_sources:
+  - table: AzureActivity
+    collection: azure_activity_diagnostic_settings
+    notes: >-
+      AzureActivity is populated by the subscription diagnostic setting diag-activity-hdv-lab
+      (Administrative category only) in law-hdv-lab-fr. AzureDiagnostics is not required.
+prerequisites:
+  licensing:
+    - none
+  other:
+    - >-
+      The subscription diagnostic setting diag-activity-hdv-lab exports the Administrative
+      category to law-hdv-lab-fr (created 2026-12-28); observed AzureActivity rows include
+      diagnostic settings writes.
+    - >-
+      The detection remains draft until a validation scenario is run. An empty AzureActivity
+      result only covers the exported Administrative category.
+rule:
+  kind: scheduled
+  sentinel_rule_id: c58960f9-0663-4c7c-92a8-70232d63e335
+  query: |
+    AzureActivity
+    | where TimeGenerated > ago(1d)
+    | where OperationNameValue has_any (
+        "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/DELETE",
+        "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/WRITE",
+        "MICROSOFT.INSIGHTS/DATACOLLECTIONRULES/DELETE",
+        "MICROSOFT.INSIGHTS/DATACOLLECTIONRULES/WRITE",
+        "MICROSOFT.INSIGHTS/WORKSPACES/DELETE",
+        "MICROSOFT.INSIGHTS/WORKSPACES/WRITE")
+    | where ActivityStatusValue has_any ("Success", "Started", "Accepted")
+    | project TimeGenerated, OperationNameValue, ActivityStatusValue, Caller,
+        CallerIpAddress, ResourceId, CorrelationId, Properties_d
+  query_frequency: PT15M
+  query_period: P1D
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: FullName
+          column: Caller
+    - entity_type: AzureResource
+      field_mappings:
+        - identifier: ResourceId
+          column: ResourceId
+  custom_details:
+    OperationNameValue: OperationNameValue
+    ActivityStatusValue: ActivityStatusValue
+    CallerIpAddress: CallerIpAddress
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Planned IaC/Terraform or administrator change to diagnostic settings or DCRs.
+    - Subscription or workspace maintenance performed through an approved change.
+  exclusions:
+    - description: Only successful or accepted state-changing operations are selected.
+      rationale: Failed attempts did not change telemetry configuration; hunting queries can review failures separately.
+validation:
+  scenarios: []
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT45M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1685/002/
+  - https://learn.microsoft.com/azure/azure-monitor/essentials/activity-log-schema

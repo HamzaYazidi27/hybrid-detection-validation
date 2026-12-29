@@ -1,0 +1,12 @@
+{
+  "name": "dcr-wec22-forwarded-4728-association",
+  "type": "Microsoft.Insights/dataCollectionRuleAssociations",
+  "properties": {
+    "dataCollectionRuleName": "dcr-wec22-forwarded-4728"
+  },
+  "targetResource": {
+    "type": "Microsoft.HybridCompute/machines",
+    "name": "WEC22"
+  },
+  "note": "Sanitized: subscription/resource IDs, etag and systemData user identity removed."
+}

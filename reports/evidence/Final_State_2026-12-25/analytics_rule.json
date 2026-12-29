@@ -1,0 +1,53 @@
+{
+  "kind": "Scheduled",
+  "name": "HDV - Account lifecycle and security group change on DC01",
+  "ruleId": "omitted (GUID)",
+  "properties": {
+    "displayName": "HDV - Account lifecycle and security group change on DC01",
+    "description": "Account lifecycle or security group change (4720/4722/4725/4728/4729/4771) on DC01.ad.hdv.test, forwarded via WEC22.",
+    "severity": "Medium",
+    "enabled": true,
+    "query": "Event\n| where EventLog == \"Security\"\n| where Computer has \"DC01\"\n| where EventID in (4720, 4722, 4725, 4728, 4729, 4771)\n| project TimeGenerated, Computer, EventID, EventLog, RenderedDescription",
+    "queryFrequency": "PT5M",
+    "queryPeriod": "PT15M",
+    "triggerOperator": "GreaterThan",
+    "triggerThreshold": 0,
+    "suppressionEnabled": false,
+    "suppressionDuration": "PT1H",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [],
+    "eventGroupingSettings": {
+      "aggregationKind": "SingleAlert"
+    },
+    "incidentConfiguration": {
+      "createIncident": true,
+      "groupingConfiguration": {
+        "enabled": true,
+        "reopenClosedIncident": false,
+        "lookbackDuration": "PT15M",
+        "matchingMethod": "AllEntities",
+        "groupByEntities": [],
+        "groupByAlertDetails": null,
+        "groupByCustomDetails": null
+      }
+    },
+    "entityMappings": [
+      {
+        "entityType": "Host",
+        "fieldMappings": [
+          {
+            "identifier": "HostName",
+            "columnName": "Computer"
+          }
+        ]
+      }
+    ],
+    "alertDetailsOverride": {
+      "alertDisplayNameFormat": "HDV account lifecycle event on DC01",
+      "alertDescriptionFormat": "Account lifecycle or security group change (4720/4722/4725/4728/4729/4771) on DC01.ad.hdv.test, forwarded via WEC22."
+    },
+    "lastModifiedUtc": "2026-12-25T15:18:30.1197082Z"
+  }
+}

@@ -4,8 +4,9 @@
 // tables: AADServicePrincipalSignInLogs
 // licensing_gates: LIC-003
 // watchlists: HDV_EntraConnect
-// status: not executed
+// status: executed 2026-12-28
 // expected: successful sign-ins of the Connect application only from the lab egress IP (LabEgressIps) during the last 24 hours
+// note: 1 grouped row: 2 successful sign-ins, 0 failures (2026-12-27T23:48:30Z-23:49:03Z) from a public egress IP; LabEgressIps is empty so the expected allow-list is not enforced
 let ConnectAppId = toscalar(_GetWatchlist("HDV_EntraConnect") | project tostring(ConnectAppId) | take 1);
 AADServicePrincipalSignInLogs
 | where TimeGenerated > ago(24h)

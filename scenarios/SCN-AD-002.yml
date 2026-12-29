@@ -1,0 +1,58 @@
+schema_version: "1.0"
+id: SCN-AD-002
+title: Request an RC4 service ticket for the lab SPN account
+description: >-
+  Operator-driven Kerberos service ticket request from DC01 for a dedicated non-privileged lab
+  SPN account configured RC4-only. The 4769 event is logged on DC01 and forwarded to Event via
+  WEC22/AMA. No directory changes are made, so no cleanup artefact remains.
+version: 0.1.0
+status: reviewed
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+domain: active_directory
+mitre:
+  techniques:
+    - id: T1558.003
+      name: "Steal or Forge Kerberos Tickets: Kerberoasting"
+target:
+  component: DC01
+  execution_host: DC01
+executor:
+  type: powershell
+  script: scenarios/scripts/ad/Request-LabRc4ServiceTicket.ps1
+  arguments: ["-ServiceAccount", "{service_account}"]
+  timeout: PT5M
+  elevation_required: false
+inputs:
+  service_account:
+    description: Dedicated non-privileged lab SPN account configured RC4-only.
+    type: string
+run_marker:
+  placement: none
+safety:
+  impact: low
+  destructive: false
+  reversible: true
+  requires_manual_approval: false
+  allowed_environments:
+    - lab
+  preconditions:
+    - The operator runs only against the isolated lab domain and the dedicated lab SPN account.
+    - The service account is non-privileged and exists only for this detection test.
+required_permissions:
+  - plane: active_directory
+    permission: Lab administrator or authenticated lab user able to request a Kerberos service ticket for the lab SPN
+cleanup:
+  required: false
+  justification: Requesting a service ticket changes no directory state and leaves no object or permission behind.
+expected_telemetry:
+  - table: Event
+    description: Security event 4769 on DC01 for the lab SPN account with TicketEncryptionType 0x17.
+    event_ids:
+      - 4769
+expected_detections:
+  - detection_id: DET-AD-002
+    expected_outcome: alert
+references:
+  - https://attack.mitre.org/techniques/T1558/003/

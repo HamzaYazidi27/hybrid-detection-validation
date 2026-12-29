@@ -1,0 +1,110 @@
+schema_version: "1.0"
+id: DET-AD-003
+title: Member added to a privileged AD group
+description: >-
+  Detects a member being added to a monitored privileged Active Directory security group
+  (events 4728, 4732 or 4756). The group names are supplied by the HDV_PrivilegedADGroups
+  watchlist, never hard-coded. In the current lab only event 4728 is collected on the Event
+  table through the existing WEC22/AMA forwarding path.
+version: 0.1.0
+status: ready
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: High
+domain: active_directory
+mitre:
+  tactics:
+    - Persistence
+    - PrivilegeEscalation
+  techniques:
+    - id: T1098
+      name: "Account Manipulation"
+data_sources:
+  - table: Event
+    collection: ama_windows_event_log
+    event_ids:
+      - 4728
+      - 4732
+      - 4756
+    notes: >-
+      DC01 Security events land in Event via WEC22/AMA. Only 4728 is in the current six-ID
+      collection scope; 4732 and 4756 are matched for completeness but not collected yet.
+prerequisites:
+  licensing:
+    - none
+  audit_policy:
+    - "Account Management → Security Group Management: Success (4728)"
+  other:
+    - >-
+      Current WEC22/AMA forwarding scope contains Security event IDs 4720, 4722, 4725, 4728,
+      4729 and 4771. The existing rule and pipeline are not modified by this detection.
+rule:
+  kind: scheduled
+  sentinel_rule_id: 0fe06a29-b784-4b77-ae4d-d4a51a15f937
+  query: |
+    let PrivilegedGroups = _GetWatchlist("HDV_PrivilegedADGroups")
+        | project GroupName = tolower(tostring(GroupName));
+    HDV_NormalizeWindowsEvent()
+    | where EventID in (4728, 4732, 4756)
+    | where isnotempty(TargetUserName)
+    | where tolower(TargetUserName) in (PrivilegedGroups)
+    | extend ActorName = SubjectUserName,
+        ActorDomain = SubjectDomainName,
+        ActorSid = SubjectUserSid,
+        GroupName = TargetUserName,
+        GroupSid = TargetSid
+    | project TimeGenerated, Computer, EventID, SourceTable, ActorName, ActorDomain, ActorSid,
+        GroupName, GroupSid, MemberName, MemberSid
+  query_frequency: PT5M
+  query_period: PT15M
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: Name
+          column: ActorName
+        - identifier: NTDomain
+          column: ActorDomain
+        - identifier: Sid
+          column: ActorSid
+    - entity_type: Host
+      field_mappings:
+        - identifier: HostName
+          column: Computer
+  custom_details:
+    EventID: EventID
+    SourceTable: SourceTable
+    GroupName: GroupName
+    GroupSid: GroupSid
+    MemberName: MemberName
+    MemberSid: MemberSid
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Legitimate administrator adding a member to a privileged group for onboarding or break-glass access.
+    - Approved automation or change ticket adding a service account to a monitored group.
+  exclusions:
+    - description: Groups not present in the HDV_PrivilegedADGroups watchlist are ignored.
+      rationale: >-
+        The rule is scoped to explicitly classified privileged groups plus the observed lab test
+        group; unrelated group changes remain covered by the existing six-ID rule.
+validation:
+  scenarios:
+    - SCN-AD-003
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT30M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1098/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4728

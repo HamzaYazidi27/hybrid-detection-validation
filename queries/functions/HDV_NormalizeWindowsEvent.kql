@@ -1,0 +1,80 @@
+let ParseEventData = (raw: string) {
+    parse_xml(raw).DataItem.EventData.Data
+};
+union
+    (
+        Event
+        | extend Parsed = ParseEventData(EventData)
+        | mv-apply Item = Parsed on (
+            summarize EventMap = make_bag(pack(tostring(Item["@Name"]), tostring(Item["#text"])))
+        )
+        | project TimeGenerated, Computer, EventID = toint(EventID), SourceTable = "Event",
+            EventLog = tostring(EventLog), Provider = tostring(Source),
+            SubjectUserSid = tostring(EventMap["SubjectUserSid"]),
+            SubjectUserName = tostring(EventMap["SubjectUserName"]),
+            SubjectDomainName = tostring(EventMap["SubjectDomainName"]),
+            SubjectLogonId = tostring(EventMap["SubjectLogonId"]),
+            TargetUserName = tostring(EventMap["TargetUserName"]),
+            TargetDomainName = tostring(EventMap["TargetDomainName"]),
+            TargetSid = tostring(EventMap["TargetSid"]),
+            TargetUserSid = tostring(EventMap["TargetUserSid"]),
+            MemberName = tostring(EventMap["MemberName"]),
+            MemberSid = tostring(EventMap["MemberSid"]),
+            LogonType = toint(EventMap["LogonType"]),
+            IpAddress = tostring(EventMap["IpAddress"]),
+            TargetLogonId = tostring(EventMap["TargetLogonId"]),
+            AccessMask = tostring(EventMap["AccessMask"]),
+            ObjectType = tostring(EventMap["ObjectType"]),
+            Properties = tostring(EventMap["Properties"]),
+            ServiceName = tostring(EventMap["ServiceName"]),
+            TicketEncryptionType = tostring(EventMap["TicketEncryptionType"]),
+            TicketOptions = tostring(EventMap["TicketOptions"])
+    ),
+    (
+        SecurityEvent
+        | project TimeGenerated, Computer, EventID = toint(EventID), SourceTable = "SecurityEvent",
+            EventLog = "Security", Provider = tostring(EventSourceName),
+            SubjectUserSid = tostring(SubjectUserSid),
+            SubjectUserName = tostring(SubjectUserName),
+            SubjectDomainName = tostring(SubjectDomainName),
+            SubjectLogonId = tostring(SubjectLogonId),
+            TargetUserName = tostring(TargetUserName),
+            TargetDomainName = tostring(TargetDomainName),
+            TargetSid = tostring(TargetSid),
+            TargetUserSid = tostring(TargetUserSid),
+            MemberName = tostring(MemberName),
+            MemberSid = tostring(MemberSid),
+            LogonType = toint(LogonType),
+            IpAddress = tostring(IpAddress),
+            TargetLogonId = tostring(TargetLogonId),
+            AccessMask = tostring(AccessMask),
+            ObjectType = tostring(ObjectType),
+            Properties = tostring(Properties),
+            ServiceName = tostring(ServiceName),
+            TicketEncryptionType = tostring(column_ifexists("TicketEncryptionType", "")),
+            TicketOptions = tostring(column_ifexists("TicketOptions", ""))
+    ),
+    (
+        WindowsEvent
+        | project TimeGenerated, Computer, EventID = toint(EventID), SourceTable = "WindowsEvent",
+            EventLog = tostring(Channel), Provider = tostring(Provider),
+            SubjectUserSid = tostring(EventData.SubjectUserSid),
+            SubjectUserName = tostring(EventData.SubjectUserName),
+            SubjectDomainName = tostring(EventData.SubjectDomainName),
+            SubjectLogonId = tostring(EventData.SubjectLogonId),
+            TargetUserName = tostring(EventData.TargetUserName),
+            TargetDomainName = tostring(EventData.TargetDomainName),
+            TargetSid = tostring(EventData.TargetSid),
+            TargetUserSid = tostring(EventData.TargetUserSid),
+            MemberName = tostring(EventData.MemberName),
+            MemberSid = tostring(EventData.MemberSid),
+            LogonType = toint(EventData.LogonType),
+            IpAddress = tostring(EventData.IpAddress),
+            TargetLogonId = tostring(EventData.TargetLogonId),
+            AccessMask = tostring(EventData.AccessMask),
+            ObjectType = tostring(EventData.ObjectType),
+            Properties = tostring(EventData.Properties),
+            ServiceName = tostring(EventData.ServiceName),
+            TicketEncryptionType = tostring(EventData.TicketEncryptionType),
+            TicketOptions = tostring(EventData.TicketOptions)
+    )

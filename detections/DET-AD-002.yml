@@ -1,0 +1,113 @@
+schema_version: "1.0"
+id: DET-AD-002
+title: Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)
+description: >-
+  Detects Kerberos service ticket requests (4769) for non-computer service accounts where the
+  ticket was issued with RC4 encryption (0x17 or 0x18). Telemetry 4769 is forwarded by
+  WEC22/AMA into the Event table through the DCR ForwardedEvents filter. A real 4769 0x17
+  event for the lab SPN account was observed on 2026-12-28 and the rule is linked to
+  SCN-AD-002 for validation.
+version: 0.1.0
+status: ready
+author: HDV project
+created: "2026-12-28"
+modified: "2026-12-28"
+severity: Medium
+domain: active_directory
+mitre:
+  tactics:
+    - CredentialAccess
+  techniques:
+    - id: T1558.003
+      name: "Steal or Forge Kerberos Tickets: Kerberoasting"
+data_sources:
+  - table: Event
+    collection: ama_windows_event_log
+    event_ids:
+      - 4769
+    notes: >-
+      Current lab path is WEC22/AMA into Event. The DCR ForwardedEvents XPath filter was
+      extended on 2026-12-28 with 4769 TicketEncryptionType 0x17 while preserving the existing
+      six-ID filter. A real 4769 0x17 event for the lab SPN account was observed on 2026-12-28.
+  - table: SecurityEvent
+    collection: ama_windows_security_events
+    event_ids:
+      - 4769
+    notes: Direct AMA path (Tier 0 subscription only); table is empty in the current lab.
+  - table: WindowsEvent
+    collection: ama_wef_forwarded_events
+    event_ids:
+      - 4769
+    notes: WEF WindowsEvent fallback shape; table is empty in the current lab.
+prerequisites:
+  licensing:
+    - none
+  audit_policy:
+    - "Account Logon → Audit Kerberos Service Ticket Operations: Success (4769 on DC01)"
+  other:
+    - >-
+      WEF subscription on WEC22 and DCR dcr-wec22-forwarded-4728 include the 4769
+      TicketEncryptionType 0x17 filter, preserving the existing six-ID XPath.
+    - >-
+      A real 4769 RC4 event for svc-hdv-spn was generated on DC01 on 2026-12-28 and matched
+      the DET-AD-002 KQL; SCN-AD-002 links this reproduction to the deployed rule.
+rule:
+  kind: scheduled
+  sentinel_rule_id: e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7
+  query: |
+    HDV_NormalizeWindowsEvent()
+    | where EventID == 4769
+    | extend TicketEncryptionType = tolower(tostring(TicketEncryptionType))
+    | where TicketEncryptionType in ("0x17", "0x18")
+    | where isnotempty(ServiceName)
+    | where ServiceName !endswith "$" and ServiceName !~ "krbtgt"
+    | where TargetUserName !endswith "$"
+    | summarize RequestCount = count(), Services = make_set(ServiceName, 50),
+        FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+        by TargetUserName, IpAddress, Computer
+  query_frequency: PT5M
+  query_period: PT10M
+  trigger:
+    operator: GreaterThan
+    threshold: 0
+  entity_mappings:
+    - entity_type: Account
+      field_mappings:
+        - identifier: Name
+          column: TargetUserName
+    - entity_type: IP
+      field_mappings:
+        - identifier: Address
+          column: IpAddress
+    - entity_type: Host
+      field_mappings:
+        - identifier: HostName
+          column: Computer
+  custom_details:
+    RequestCount: RequestCount
+    Services: Services
+  incident:
+    create: true
+    grouping:
+      enabled: true
+      lookback: PT1H
+      matching_method: AllEntities
+tuning:
+  false_positives:
+    - Legacy applications or appliances that only support RC4 Kerberos encryption.
+    - Service accounts whose msDS-SupportedEncryptionTypes still allows RC4.
+  exclusions:
+    - description: Computer accounts (names ending in $) and the krbtgt service are excluded.
+      rationale: Computer account passwords are long and random; offline cracking is not practical.
+validation:
+  scenarios:
+    - SCN-AD-002
+  correlation:
+    strategy: entity_and_time_window
+  timeout: PT30M
+  incident:
+    expected: true
+    timeout: PT45M
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4769
