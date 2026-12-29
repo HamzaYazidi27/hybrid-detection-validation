@@ -540,6 +540,40 @@ def test_record_external_evaluates_without_spawning_process(tmp_path):
     assert executions[0].finished_at == finished
 
 
+def test_record_external_redacts_workspace_and_subscription_ids(tmp_path):
+    runner, clock, platform, executor, state, repo, catalog, inventory = _setup(tmp_path)
+    workspace_id = "workspace-secret-0001"
+    subscription_id = "subscription-secret-0001"
+    platform.redaction_values = lambda: [workspace_id, subscription_id]
+    _wire_platform(platform, clock, row_secret=workspace_id)
+    started = clock.now()
+    finished = started + timedelta(seconds=3)
+    result = runner.record_external(
+        "SCN-AD-002",
+        started_at=started,
+        finished_at=finished,
+        exit_code=0,
+        stdout=f"requested=true; workspace={workspace_id}; subscription={subscription_id}",
+        inputs=INPUTS_002,
+        operator="hamza",
+        host="DC01",
+    )
+    assert result.run.overall_verdict is Verdict.PASS
+    evidence = repo.get_evidence(result.run.run_id)
+    assert evidence
+    assert workspace_id not in str(evidence)
+    assert "[REDACTED]" in str(evidence)
+    execution = repo.get_executions(result.run.run_id)[0]
+    assert workspace_id not in str(execution.stdout)
+    assert subscription_id not in str(execution.stdout)
+    assert result.report_paths is not None
+    for path in (result.report_paths.markdown, result.report_paths.html, result.report_paths.attack_layer):
+        text = path.read_text(encoding="utf-8")
+        assert workspace_id not in text
+        assert subscription_id not in text
+    assert "[REDACTED]" in result.report_paths.markdown.read_text(encoding="utf-8")
+
+
 def test_record_external_cleanup_failure_dirties_then_refuses_next_run(tmp_path):
     runner, clock, platform, executor, state, repo, catalog, inventory = _setup(
         tmp_path, scenario_id="SCN-AD-003"

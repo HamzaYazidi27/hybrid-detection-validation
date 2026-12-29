@@ -440,6 +440,14 @@ class LogAnalyticsSentinelPlatform:
     def observed_ad_domain(self) -> str:
         return self._observed_ad_domain
 
+    def redaction_values(self) -> list[str]:
+        values = (
+            self.telemetry.client.workspace_id,
+            self.rule_source.subscription_id,
+            self._observed_tenant_id,
+        )
+        return [value for value in values if isinstance(value, str) and value]
+
     def query(self, kql: str, start: datetime, end: datetime) -> QueryResult:
         return self.telemetry.query(kql, start, end)
 

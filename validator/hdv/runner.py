@@ -197,6 +197,20 @@ class ValidationRunner:
                 out.append(str(spec["default"]))
         return [v for v in out if v]
 
+    def _platform_redaction_values(self) -> list[str]:
+        getter = getattr(self.platform, "redaction_values", None)
+        if not callable(getter):
+            return []
+        return [str(v) for v in getter() if isinstance(v, str) and v]
+
+    def _environment_redaction_values(self) -> list[str]:
+        values = [self.inventory.tenant_id, *self._platform_redaction_values()]
+        return list(dict.fromkeys(v for v in values if isinstance(v, str) and v))
+
+    def _redaction_values(self, scenario: ScenarioDoc, values: dict[str, Any]) -> list[str]:
+        combined = [*self._sensitive_input_values(scenario, values), *self._environment_redaction_values()]
+        return list(dict.fromkeys(v for v in combined if isinstance(v, str) and v))
+
     def _entity_tokens(self, scenario: ScenarioDoc, values: dict[str, Any]) -> set[str]:
         tokens = set(self.inventory.entity_tokens())
         inputs_def = scenario.data.get("inputs") or {}
@@ -212,7 +226,7 @@ class ValidationRunner:
         return self.kill_switch.exists()
 
     def _make_generator(self, sensitive: list[str]) -> ReportGenerator:
-        redact = list(sensitive) + [self.inventory.tenant_id]
+        redact = list(sensitive) + self._environment_redaction_values()
         return ReportGenerator(self.repo, self.catalog, redact=redact)
 
     def _write_report(self, run_id: str, sensitive: list[str]) -> ReportPaths | None:
@@ -381,7 +395,7 @@ class ValidationRunner:
         run_id = _run_id(self.clock)
         marker = render_marker(scenario, run_id)
         values = dict(inputs or {})
-        sensitive = self._sensitive_input_values(scenario, values)
+        sensitive = self._redaction_values(scenario, values)
         details: dict[str, Any] = {}
         run = RunRow(
             run_id=run_id,
@@ -946,7 +960,7 @@ class ValidationRunner:
         values = dict(inputs or {})
         run_id = _run_id(self.clock)
         marker = render_marker(scenario, run_id)
-        sensitive = self._sensitive_input_values(scenario, values)
+        sensitive = self._redaction_values(scenario, values)
         try:
             scenario_request = build_execution_request(
                 scenario, scenario_executor(scenario), values,
@@ -1202,7 +1216,7 @@ class ValidationRunner:
                 entity_tokens=set(tokens),
             )
             outcome = evaluator.evaluate(context)
-            self._persist_outcome(run_id, outcome, [])
+            self._persist_outcome(run_id, outcome, self._environment_redaction_values())
             verdicts.append(
                 StoredVerdict(
                     run_id=run_id,
@@ -1224,7 +1238,7 @@ class ValidationRunner:
             run, details, status="EVALUATED", verdicts=verdicts,
             cleanup_status=run.cleanup_status or "NOT_REQUIRED",
         )
-        report_paths = self._safe_report(run_id, [])
+        report_paths = self._safe_report(run_id, self._environment_redaction_values())
         return RunResult(
             run=run, verdicts=verdicts, evidence=evidence_all, incident_checks=incident_all,
             executions=executions, report_paths=report_paths,

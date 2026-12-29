@@ -481,6 +481,10 @@ def main(
                     redact.append(load_inventory(inventory_path).tenant_id)
                 except InventoryError:
                     pass
+            for env_name in ("HDV_WORKSPACE_ID", "HDV_SUBSCRIPTION_ID", "HDV_OBSERVED_TENANT_ID"):
+                value = os.environ.get(env_name)
+                if value:
+                    redact.append(value)
             generator = ReportGenerator(repo, catalog, redact=redact)
             paths = generator.write_report(out_dir, run_id=args.run_id)
             print(f"markdown={paths.markdown}", file=out_stream)

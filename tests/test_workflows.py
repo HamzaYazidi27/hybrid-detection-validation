@@ -74,3 +74,28 @@ def test_requirements_are_hash_locked() -> None:
     pins = [line for line in lines if re.match(r"^[A-Za-z0-9_.-]+==", line)]
     assert pins and all(line.rstrip().endswith("\\") for line in pins), "every pin must be followed by --hash lines"
     assert sum("--hash=sha256:" in line for line in lines) >= len(pins)
+
+
+def test_evaluate_workflow_is_schedule_or_dispatch_only_with_protected_environment() -> None:
+    path = REPO_ROOT / ".github" / "workflows" / "evaluate.yml"
+    assert path.is_file()
+    data = _load(path)
+    assert set(data["on"]) == {"schedule", "workflow_dispatch"}
+    assert data["permissions"] == {"contents": "read"}
+    jobs = data["jobs"]
+    assert len(jobs) == 1
+    job = jobs["evaluate"]
+    assert job["environment"] == "hdv-evaluate"
+    assert job["permissions"]["contents"] == "read"
+    assert job["permissions"]["id-token"] == "write"
+    text = path.read_text(encoding="utf-8")
+    assert "secrets." not in text
+    assert "azure/login@" in text
+    for variable in ("AZURE_CLIENT_ID", "AZURE_TENANT_ID", "AZURE_SUBSCRIPTION_ID"):
+        assert f"vars.{variable}" in text
+    assert "upload-artifact@" in text
+
+
+def test_validate_workflow_runs_on_pull_requests() -> None:
+    triggers = _load(REPO_ROOT / ".github" / "workflows" / "validate.yml")["on"]
+    assert "pull_request" in triggers
