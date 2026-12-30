@@ -1,0 +1,159 @@
+{
+  "source": "ARM Microsoft.SecurityInsights/alertRules (lecture seule 2026-12-30)",
+  "redaction": "resource_id supprimé; aucun tenant/subscription/workspace ID",
+  "rules": [
+    {
+      "rule_id": "0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "resource_type": "Microsoft.SecurityInsights/alertRules",
+      "resource_id": "[REDACTED]",
+      "kind": "Scheduled",
+      "displayName": "HDV - Member added to a privileged AD group",
+      "description": "Detects a member being added to a monitored privileged Active Directory security group (4728, 4732, 4756). Group names come from the HDV_PrivilegedADGroups watchlist.",
+      "severity": "High",
+      "enabled": true,
+      "queryFrequency": "PT5M",
+      "queryPeriod": "PT15M",
+      "triggerOperator": "GreaterThan",
+      "triggerThreshold": 0,
+      "tactics": [
+        "Persistence",
+        "PrivilegeEscalation"
+      ],
+      "techniques": [
+        "T1098"
+      ],
+      "suppressionEnabled": false,
+      "suppressionDuration": "PT1H",
+      "lastModifiedUtc": "2026-12-28T00:30:20.0298897Z",
+      "query": "let PrivilegedGroups = _GetWatchlist(\"HDV_PrivilegedADGroups\")\n    | project GroupName = tolower(tostring(GroupName));\nHDV_NormalizeWindowsEvent()\n| where EventID in (4728, 4732, 4756)\n| where isnotempty(TargetUserName)\n| where tolower(TargetUserName) in (PrivilegedGroups)\n| extend ActorName = SubjectUserName,\n    ActorDomain = SubjectDomainName,\n    ActorSid = SubjectUserSid,\n    GroupName = TargetUserName,\n    GroupSid = TargetSid\n| project TimeGenerated, Computer, EventID, SourceTable, ActorName, ActorDomain, ActorSid,\n    GroupName, GroupSid, MemberName, MemberSid",
+      "entityMappings": [
+        {
+          "entityType": "Account",
+          "fieldMappings": [
+            {
+              "identifier": "Name",
+              "columnName": "ActorName"
+            },
+            {
+              "identifier": "NTDomain",
+              "columnName": "ActorDomain"
+            },
+            {
+              "identifier": "Sid",
+              "columnName": "ActorSid"
+            }
+          ]
+        },
+        {
+          "entityType": "Host",
+          "fieldMappings": [
+            {
+              "identifier": "HostName",
+              "columnName": "Computer"
+            }
+          ]
+        }
+      ],
+      "customDetails": {
+        "EventID": "EventID",
+        "SourceTable": "SourceTable",
+        "GroupName": "GroupName",
+        "GroupSid": "GroupSid",
+        "MemberName": "MemberName",
+        "MemberSid": "MemberSid"
+      },
+      "incidentConfiguration": {
+        "createIncident": true,
+        "groupingConfiguration": {
+          "enabled": true,
+          "reopenClosedIncident": false,
+          "lookbackDuration": "PT1H",
+          "matchingMethod": "AllEntities",
+          "groupByEntities": [],
+          "groupByAlertDetails": null,
+          "groupByCustomDetails": null
+        }
+      },
+      "alertDetailsOverride": {
+        "alertDisplayNameFormat": "HDV privileged AD group membership change: {{GroupName}}",
+        "alertDescriptionFormat": "Member added to privileged AD group {{GroupName}} on {{Computer}} (event {{EventID}})."
+      },
+      "eventGroupingSettings": {
+        "aggregationKind": "SingleAlert"
+      }
+    },
+    {
+      "rule_id": "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+      "resource_type": "Microsoft.SecurityInsights/alertRules",
+      "resource_id": "[REDACTED]",
+      "kind": "Scheduled",
+      "displayName": "Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)",
+      "description": "Detects Kerberos service ticket requests (4769) for non-computer service accounts where the ticket was issued with RC4 encryption (0x17 or 0x18). Telemetry 4769 is forwarded by WEC22/AMA into the Event table through the DCR ForwardedEvents filter. A real 4769 0x17 event for the lab SPN account was observed on 2026-12-28 and the rule is linked to SCN-AD-002 for validation.",
+      "severity": "Medium",
+      "enabled": true,
+      "queryFrequency": "PT5M",
+      "queryPeriod": "PT10M",
+      "triggerOperator": "GreaterThan",
+      "triggerThreshold": 0,
+      "tactics": [
+        "CredentialAccess"
+      ],
+      "techniques": [
+        "T1558"
+      ],
+      "suppressionEnabled": false,
+      "suppressionDuration": "PT1H",
+      "lastModifiedUtc": "2026-12-28T01:45:24.9903791Z",
+      "query": "HDV_NormalizeWindowsEvent()\n| where EventID == 4769\n| extend TicketEncryptionType = tolower(tostring(TicketEncryptionType))\n| where TicketEncryptionType in (\"0x17\", \"0x18\")\n| where isnotempty(ServiceName)\n| where ServiceName !endswith \"$\" and ServiceName !~ \"krbtgt\"\n| where TargetUserName !endswith \"$\"\n| summarize RequestCount = count(), Services = make_set(ServiceName, 50),\n    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\n    by TargetUserName, IpAddress, Computer\n",
+      "entityMappings": [
+        {
+          "entityType": "Account",
+          "fieldMappings": [
+            {
+              "identifier": "Name",
+              "columnName": "TargetUserName"
+            }
+          ]
+        },
+        {
+          "entityType": "IP",
+          "fieldMappings": [
+            {
+              "identifier": "Address",
+              "columnName": "IpAddress"
+            }
+          ]
+        },
+        {
+          "entityType": "Host",
+          "fieldMappings": [
+            {
+              "identifier": "HostName",
+              "columnName": "Computer"
+            }
+          ]
+        }
+      ],
+      "customDetails": {
+        "RequestCount": "RequestCount",
+        "Services": "Services"
+      },
+      "incidentConfiguration": {
+        "createIncident": true,
+        "groupingConfiguration": {
+          "enabled": true,
+          "reopenClosedIncident": false,
+          "lookbackDuration": "PT1H",
+          "matchingMethod": "AllEntities",
+          "groupByEntities": [],
+          "groupByAlertDetails": null,
+          "groupByCustomDetails": null
+        }
+      },
+      "alertDetailsOverride": null,
+      "eventGroupingSettings": {
+        "aggregationKind": "SingleAlert"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "WEC22",
+  "type": "Microsoft.HybridCompute/machines",
+  "location": "francecentral",
+  "properties": {
+    "status": "Disconnected",
+    "lastStatusChange": "2026-12-29T18:28:24.5181569Z",
+    "provisioningState": "Succeeded",
+    "agentVersion": "1.71.03627.3635",
+    "displayName": "WEC22",
+    "machineFqdn": "WEC22.ad.hdv.test",
+    "osName": "windows",
+    "osVersion": "10.0.20348.587",
+    "osSku": "Windows Server 2022 Standard Evaluation",
+    "domainName": "ad.hdv.test",
+    "serviceStatuses": {
+      "extensionService": {
+        "status": "running",
+        "startupType": "automatic"
+      },
+      "guestConfigurationService": {
+        "status": "running",
+        "startupType": "automatic"
+      }
+    },
+    "errorDetails": [],
+    "extensions": [
+      {
+        "name": "AzureMonitorWindowsAgent",
+        "type": "Microsoft.HybridCompute/machines/extensions",
+        "properties": {
+          "publisher": "Microsoft.Azure.Monitor",
+          "type": "AzureMonitorWindowsAgent",
+          "typeHandlerVersion": "1.47.1.0",
+          "autoUpgradeMinorVersion": true,
+          "enableAutomaticUpgrade": true,
+          "provisioningState": "Succeeded",
+          "status": {
+            "code": "0",
+            "level": "Information",
+            "message": "Extension Message: ExtensionOperation:enable. Status:Success"
+          }
+        },
+        "systemData": {
+          "createdAt": "2026-12-24T19:34:53.8252751Z",
+          "lastModifiedAt": "2026-12-24T19:34:53.8252751Z"
+        }
+      }
+    ]
+  },
+  "heartbeat": {
+    "query_window": "2026-12-29..2026-12-30",
+    "rows": 210,
+    "latest": "2026-12-29T18:13:18.441172Z",
+    "earliest": "2026-12-29T14:18:05.1324073Z"
+  },
+  "systemData": {
+    "createdAt": "2026-12-22T18:03:44.6711114Z",
+    "lastModifiedAt": "2026-12-24T17:10:10.0646538Z"
+  }
+}

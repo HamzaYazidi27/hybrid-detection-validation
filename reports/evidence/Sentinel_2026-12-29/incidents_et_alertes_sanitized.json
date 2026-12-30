@@ -1,0 +1,225 @@
+{
+  "source": "Log Analytics SecurityIncident + SecurityAlert (lecture seule 2026-12-30)",
+  "redaction": "AlertType préfixe workspace remplacé; UPN/SID masqués; aucun tenant/subscription/workspace ID",
+  "incidents": [
+    {
+      "IncidentNumber": 9,
+      "Title": "Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)",
+      "CreatedTime": "2026-12-29T16:35:42.8133333Z",
+      "LastModifiedTime": "2026-12-29T16:35:42.8133333Z",
+      "FirstActivityTime": "2026-12-29T16:20:36Z",
+      "LastActivityTime": "2026-12-29T16:30:36Z",
+      "Status": "New",
+      "Severity": "Medium",
+      "ProviderName": "Microsoft XDR",
+      "AlertIds": [
+        "8ecb9928-2a28-4a18-2fe8-e3f2a7361581"
+      ],
+      "RelatedAnalyticRuleIds": [
+        "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7"
+      ]
+    },
+    {
+      "IncidentNumber": 10,
+      "Title": "HDV account lifecycle event on DC01",
+      "CreatedTime": "2026-12-29T16:39:02.7266667Z",
+      "LastModifiedTime": "2026-12-29T16:49:04.6648279Z",
+      "FirstActivityTime": "2026-12-29T16:29:34Z",
+      "LastActivityTime": "2026-12-29T16:29:53Z",
+      "Status": "New",
+      "Severity": "Medium",
+      "ProviderName": "Microsoft XDR",
+      "AlertIds": [
+        "0a961baa-0498-d689-e941-366dd6b50e52",
+        "6b985669-7606-e8d0-bd60-9236a3cc307e",
+        "5a810a53-d0fe-0227-5a87-e5abc573f7b9"
+      ],
+      "RelatedAnalyticRuleIds": [
+        "f6324e69-f93b-45fb-b068-929fdad295a6"
+      ]
+    },
+    {
+      "IncidentNumber": 11,
+      "Title": "Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)",
+      "CreatedTime": "2026-12-29T16:40:55.7633333Z",
+      "LastModifiedTime": "2026-12-29T16:40:55.7633333Z",
+      "FirstActivityTime": "2026-12-29T16:25:36Z",
+      "LastActivityTime": "2026-12-29T16:35:36Z",
+      "Status": "New",
+      "Severity": "Medium",
+      "ProviderName": "Microsoft XDR",
+      "AlertIds": [
+        "dc10d999-38bf-3da4-8c13-1e7a4d717c3f"
+      ],
+      "RelatedAnalyticRuleIds": [
+        "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7"
+      ]
+    },
+    {
+      "IncidentNumber": 12,
+      "Title": "HDV account lifecycle event on DC01",
+      "CreatedTime": "2026-12-29T17:13:50.3066667Z",
+      "LastModifiedTime": "2026-12-29T17:24:16.4117255Z",
+      "FirstActivityTime": "2026-12-29T17:06:24Z",
+      "LastActivityTime": "2026-12-29T17:06:27Z",
+      "Status": "New",
+      "Severity": "Medium",
+      "ProviderName": "Microsoft XDR",
+      "AlertIds": [
+        "dec3748a-5714-fc3c-0084-38a88eebe322",
+        "a0ddd140-5ae5-e4fe-12ab-6dfdec6cb1af",
+        "44e7d82b-a74b-eb97-4e83-ca3d13d823c2"
+      ],
+      "RelatedAnalyticRuleIds": [
+        "f6324e69-f93b-45fb-b068-929fdad295a6"
+      ]
+    },
+    {
+      "IncidentNumber": 13,
+      "Title": "HDV privileged AD group membership change: HDV-Groupe-Surveille",
+      "CreatedTime": "2026-12-29T17:15:47.2166667Z",
+      "LastModifiedTime": "2026-12-29T17:26:02.9625419Z",
+      "FirstActivityTime": "2026-12-29T17:06:24Z",
+      "LastActivityTime": "2026-12-29T17:06:24Z",
+      "Status": "New",
+      "Severity": "High",
+      "ProviderName": "Microsoft XDR",
+      "AlertIds": [
+        "51082f75-9100-7f92-4b6f-d7f6a8c1a385",
+        "5755412f-cfe0-0b5f-c903-b84ab876725d",
+        "3f48c832-d2af-0f8d-af2f-6ed549a45620"
+      ],
+      "RelatedAnalyticRuleIds": [
+        "0fe06a29-b784-4b77-ae4d-d4a51a15f937"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "SystemAlertId": "8ecb9928-2a28-4a18-2fe8-e3f2a7361581",
+      "AlertName": "Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)",
+      "AlertSeverity": "Medium",
+      "AnalyticRuleId": "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+      "TimeGenerated": "2026-12-29T16:35:38.9680091Z",
+      "StartTime": "2026-12-29T16:20:36.2767251Z",
+      "EndTime": "2026-12-29T16:30:36.2767251Z",
+      "ProcessingEndTime": "2026-12-29T16:35:37.1679637Z",
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "Administrator",
+          "UPN": "[REDACTED_UPN]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "ip",
+          "Address": "::1"
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ]
+    },
+    {
+      "SystemAlertId": "dc10d999-38bf-3da4-8c13-1e7a4d717c3f",
+      "AlertName": "Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)",
+      "AlertSeverity": "Medium",
+      "AnalyticRuleId": "e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7",
+      "TimeGenerated": "2026-12-29T16:40:40.921513Z",
+      "StartTime": "2026-12-29T16:25:36.2767251Z",
+      "EndTime": "2026-12-29T16:35:36.2767251Z",
+      "ProcessingEndTime": "2026-12-29T16:40:37.5229456Z",
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "Administrator",
+          "UPN": "[REDACTED_UPN]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "ip",
+          "Address": "::1"
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ]
+    },
+    {
+      "SystemAlertId": "51082f75-9100-7f92-4b6f-d7f6a8c1a385",
+      "AlertName": "HDV privileged AD group membership change: HDV-Groupe-Surveille",
+      "AlertSeverity": "High",
+      "AnalyticRuleId": "0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "TimeGenerated": "2026-12-29T17:15:35.5806253Z",
+      "StartTime": "2026-12-29T17:06:24.7703469Z",
+      "EndTime": "2026-12-29T17:06:24.7703469Z",
+      "ProcessingEndTime": "2026-12-29T17:15:33.1651472Z",
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "Administrator",
+          "NTDomain": "HDV",
+          "Sid": "[REDACTED_SID]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ]
+    },
+    {
+      "SystemAlertId": "3f48c832-d2af-0f8d-af2f-6ed549a45620",
+      "AlertName": "HDV privileged AD group membership change: HDV-Groupe-Surveille",
+      "AlertSeverity": "High",
+      "AnalyticRuleId": "0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "TimeGenerated": "2026-12-29T17:20:36.1718314Z",
+      "StartTime": "2026-12-29T17:06:24.7703469Z",
+      "EndTime": "2026-12-29T17:06:24.7703469Z",
+      "ProcessingEndTime": "2026-12-29T17:20:35.9650747Z",
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "Administrator",
+          "NTDomain": "HDV",
+          "Sid": "[REDACTED_SID]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ]
+    },
+    {
+      "SystemAlertId": "5755412f-cfe0-0b5f-c903-b84ab876725d",
+      "AlertName": "HDV privileged AD group membership change: HDV-Groupe-Surveille",
+      "AlertSeverity": "High",
+      "AnalyticRuleId": "0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_0fe06a29-b784-4b77-ae4d-d4a51a15f937",
+      "TimeGenerated": "2026-12-29T17:25:35.6107471Z",
+      "StartTime": "2026-12-29T17:06:24.7703469Z",
+      "EndTime": "2026-12-29T17:06:24.7703469Z",
+      "ProcessingEndTime": "2026-12-29T17:25:32.8746186Z",
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "Administrator",
+          "NTDomain": "HDV",
+          "Sid": "[REDACTED_SID]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ]
+    }
+  ]
+}

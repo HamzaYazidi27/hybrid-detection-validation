@@ -1,0 +1,19 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/[REDACTED]/resourceGroups/rg-hdv-lab/providers/microsoft.hybridcompute/machines/wec22/providers/Microsoft.Insights/dataCollectionRuleAssociations/dcr-wec22-forwarded-4728-association",
+      "name": "dcr-wec22-forwarded-4728-association",
+      "type": "Microsoft.Insights/dataCollectionRuleAssociations",
+      "properties": {
+        "dataCollectionRuleId": "/subscriptions/[REDACTED]/resourceGroups/rg-hdv-lab/providers/Microsoft.Insights/dataCollectionRules/dcr-wec22-forwarded-4728"
+      },
+      "systemData": {
+        "createdAt": "2026-12-22T18:25:52.7334003Z",
+        "lastModifiedAt": "2026-12-22T18:25:52.7334003Z",
+        "createdByType": "User",
+        "lastModifiedByType": "User"
+      }
+    }
+  ],
+  "nextLink": null
+}

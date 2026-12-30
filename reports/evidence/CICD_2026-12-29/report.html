@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HDV validation report</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;margin:2rem;line-height:1.45;color:#1f2937}table{border-collapse:collapse;width:100%;margin:0.75rem 0 1.5rem}th,td{border:1px solid #d1d5db;padding:0.4rem 0.55rem;text-align:left;vertical-align:top}th{background:#f3f4f6}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.85rem}pre{background:#f9fafb;border:1px solid #e5e7eb;padding:0.75rem;overflow:auto;white-space:pre-wrap}.PASS{color:#166534;font-weight:600}.FAIL{color:#b91c1c;font-weight:600}.INCONCLUSIVE{color:#92400e;font-weight:600}.muted{color:#6b7280}</style></head><body>
+<h1>HDV validation report</h1>
+<p class="muted">Scope: all runs</p>
+<p><em>No validation runs persisted.</em></p>
+<h2>Maturity derived from evidence</h2>
+<table><thead><tr><th>Detection</th><th>Version</th><th>Status</th><th>Linked scenarios</th><th>Maturity</th></tr></thead><tbody>
+<tr><td><code>DET-AD-001</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-001</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-AD-002</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-002</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-AD-003</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-003</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-AZ-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-ENTRA-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-ENTRA-002</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-HYB-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-HYB-002</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+</tbody></table>
+<h2>ATT&amp;CK coverage</h2>
+<table><thead><tr><th>Technique</th><th>Tactic</th><th>Score</th><th>Comment</th></tr></thead><tbody>
+<tr><td><code>T1003.006</code></td><td>CredentialAccess</td><td>0</td><td>DET-AD-001 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1078.004</code></td><td>DefenseEvasion</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>InitialAccess</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>Persistence</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098</code></td><td>Persistence</td><td>0</td><td>DET-AD-003 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1098</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-AD-003 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1098.001</code></td><td>Persistence</td><td>0</td><td>DET-ENTRA-001 · maturity=unvalidated · version=0.1.0 · status=draft; DET-HYB-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.001</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-ENTRA-001 · maturity=unvalidated · version=0.1.0 · status=draft; DET-HYB-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.003</code></td><td>Persistence</td><td>0</td><td>DET-ENTRA-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.003</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-ENTRA-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1558.003</code></td><td>CredentialAccess</td><td>0</td><td>DET-AD-002 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1685.002</code></td><td>DefenseEvasion</td><td>0</td><td>DET-AZ-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+</tbody></table>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "name": "dcr-wec22-forwarded-4728",
+  "type": "Microsoft.Insights/dataCollectionRules",
+  "location": "francecentral",
+  "tags": {},
+  "properties": {
+    "dataSources": {
+      "windowsEventLogs": [
+        {
+          "name": "eventLogsDataSource",
+          "streams": [
+            "Microsoft-Event"
+          ],
+          "xPathQueries": [
+            "ForwardedEvents!*[System[(EventID=4720 or EventID=4722 or EventID=4725 or EventID=4728 or EventID=4729 or EventID=4771)]]",
+            "ForwardedEvents!*[System[(EventID=4662)] and EventData[Data[@Name='ObjectType']='%{19195a5b-6da0-11d0-afd3-00c04fd930c9}']]",
+            "ForwardedEvents!*[System[(EventID=4624)] and EventData[Data[@Name='LogonType']='3']]",
+            "ForwardedEvents!*[System[(EventID=4769)] and EventData[Data[@Name='TicketEncryptionType']='0x17']]"
+          ]
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "la-843104804",
+          "workspaceResourceId": "/subscriptions/[REDACTED]/resourceGroups/rg-hdv-lab/providers/Microsoft.OperationalInsights/workspaces/law-hdv-lab-fr",
+          "workspaceId": "[REDACTED]"
+        }
+      ]
+    },
+    "dataFlows": [
+      {
+        "streams": [
+          "Microsoft-Event"
+        ],
+        "destinations": [
+          "la-843104804"
+        ]
+      }
+    ],
+    "provisioningState": "Succeeded"
+  },
+  "systemData": {
+    "createdAt": "2026-12-22T18:25:44.9271372Z",
+    "lastModifiedAt": "2026-12-28T01:15:01.7450147Z",
+    "createdByType": "User",
+    "lastModifiedByType": "User"
+  }
+}

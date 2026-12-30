@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HDV validation report</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;margin:2rem;line-height:1.45;color:#1f2937}table{border-collapse:collapse;width:100%;margin:0.75rem 0 1.5rem}th,td{border:1px solid #d1d5db;padding:0.4rem 0.55rem;text-align:left;vertical-align:top}th{background:#f3f4f6}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.85rem}pre{background:#f9fafb;border:1px solid #e5e7eb;padding:0.75rem;overflow:auto;white-space:pre-wrap}.PASS{color:#166534;font-weight:600}.FAIL{color:#b91c1c;font-weight:600}.INCONCLUSIVE{color:#92400e;font-weight:600}.muted{color:#6b7280}</style></head><body>
+<h1>HDV validation report</h1>
+<p class="muted">Selected run: <code>20261229T171035Z-5b1168</code></p>
+<h2>Run <code>20261229T171035Z-5b1168</code> — SCN-AD-003</h2>
+<ul>
+<li>Status: <strong>EVALUATED</strong></li>
+<li>Overall verdict: <strong class="PASS">PASS</strong></li>
+<li>Primary reason: <code>-</code> </li>
+<li>Marker: <code>HDV-20261229T171035Z-5b1168</code></li>
+<li>Operator: hamza; Approved: False</li>
+<li>Started: 2026-12-29T17:06:20+00:00; Finished: 2026-12-29T17:18:13.985103+00:00</li>
+<li>Cleanup: SUCCEEDED; Lab state after run: CLEAN</li>
+<li>Detail: -</li>
+</ul>
+<h3>Executions</h3><table><thead><tr><th>#</th><th>Phase</th><th>Script</th><th>Status</th><th>Exit</th><th>Started</th><th>Finished</th><th>Args / error</th></tr></thead><tbody>
+<tr><td>1</td><td>scenario</td><td><code>scenarios/scripts/ad/Add-LabGroupMember.ps1</code></td><td>success</td><td>0</td><td>2026-12-29T17:06:20+00:00</td><td>2026-12-29T17:06:25+00:00</td><td>-GroupName HDV-Groupe-Surveille -MemberSamAccountName hdv-labuser</td></tr>
+<tr><td>2</td><td>cleanup</td><td><code>scenarios/scripts/ad/Remove-LabGroupMember.ps1</code></td><td>success</td><td>0</td><td>2026-12-29T17:06:25+00:00</td><td>2026-12-29T17:06:28+00:00</td><td>-GroupName HDV-Groupe-Surveille -MemberSamAccountName hdv-labuser</td></tr>
+</tbody></table>
+<h3>Verdicts</h3><table><thead><tr><th>Detection</th><th>Version</th><th>Expected</th><th>Verdict</th><th>Reason</th><th>Evidence complete</th><th>Detail</th></tr></thead><tbody>
+<tr><td><code>DET-AD-003</code></td><td>0.1.0</td><td>alert</td><td class="PASS">PASS</td><td><code>-</code></td><td>True</td><td>L1 raw telemetry, L2 rule query and L3 correlated alert all matched</td></tr>
+</tbody></table>
+<h3>Layer evidence</h3>
+<h4>DET-AD-003 L1 — matched=True rows=1 adapter=log_analytics_sentinel</h4><p class="muted">Window: 2026-12-29T17:06:20+00:00 → 2026-12-29T17:18:02.135387+00:00; raw telemetry rows matched</p><pre>Event
+| where TimeGenerated between (datetime(2026-12-29T17:06:20Z) .. datetime(2026-12-29T17:18:02.135387Z))
+| where EventID in (4728)</pre>
+<pre>[
+  {
+    &quot;AzureDeploymentID&quot;: &quot;&quot;,
+    &quot;Computer&quot;: &quot;DC01.ad.hdv.test&quot;,
+    &quot;EventCategory&quot;: 13826,
+    &quot;EventData&quot;: &quot;&lt;DataItem Type=\&quot;System.XmlData\&quot; time=\&quot;2026-12-29T17:06:24.7703469Z\&quot; sourceHealthServiceId=\&quot;[REDACTED_GUID]\&quot;&gt;&lt;EventData xmlns=\&quot;http://schemas.microsoft.com/win/2004/08/events/event\&quot;&gt;&lt;Data Name=\&quot;MemberName\&quot;&gt;CN=hdv-labuser,CN=Users,DC=ad,DC=hdv,DC=test&lt;/Data&gt;&lt;Data Name=\&quot;MemberSid\&quot;&gt;S-1-5-21-[REDACTED]&lt;/Data&gt;&lt;Data Name=\&quot;TargetUserName\&quot;&gt;HDV-Groupe-Surveille&lt;/Data&gt;&lt;Data Name=\&quot;TargetDomainName\&quot;&gt;HDV&lt;/Data&gt;&lt;Data Name=\&quot;TargetSid\&quot;&gt;S-1-5-21-[REDACTED]&lt;/Data&gt;&lt;Data Name=\&quot;SubjectUserSid\&quot;&gt;S-1-5-21-[REDACTED]&lt;/Data&gt;&lt;Data Name=\&quot;SubjectUserName\&quot;&gt;Administrator&lt;/Data&gt;&lt;Data Name=\&quot;SubjectDomainName\&quot;&gt;HDV&lt;/Data&gt;&lt;Data Name=\&quot;SubjectLogonId\&quot;&gt;0x8f40f4&lt;/Data&gt;&lt;Data Name=\&quot;PrivilegeList\&quot;&gt;-&lt;/Data&gt;&lt;/EventData&gt;&lt;/DataItem&gt;&quot;,
+    &quot;EventID&quot;: 4728,
+    &quot;EventLevel&quot;: 0,
+    &quot;EventLevelName&quot;: &quot;Information&quot;,
+    &quot;EventLog&quot;: &quot;Security&quot;,
+    &quot;MG&quot;: &quot;00000000-0000-0000-0000-000000000001&quot;,
+    &quot;ManagementGroupName&quot;: &quot;AOI-[REDACTED]&quot;,
+    &quot;Message&quot;: &quot;&quot;,
+    &quot;ParameterXml&quot;: &quot;&lt;Param&gt;CN=hdv-labuser,CN=Users,DC=ad,DC=hdv,DC=test&lt;/Param&gt;&lt;Param&gt;S-1-5-21-[REDACTED]&lt;/Param&gt;&lt;Param&gt;HDV-Groupe-Surveille&lt;/Param&gt;&lt;Param&gt;HDV&lt;/Param&gt;&lt;Param&gt;S-1-5-21-[REDACTED]&lt;/Param&gt;&lt;Param&gt;S-1-5-21-[REDACTED]&lt;/Param&gt;&lt;Param&gt;Administrator&lt;/Param&gt;&lt;Param&gt;HDV&lt;/Param&gt;&lt;Param&gt;0x8f40f4&lt;/Param&gt;&lt;Param&gt;-&lt;/Param&gt;&quot;,
+    &quot;RenderedDescription&quot;: &quot;A member was added to a security-enabled global group.  Subject: \tSecurity ID:\t\tS-1-5-21-[REDACTED] \tAccount Name:\t\tAdministrator \tAccount Domain:\t\tHDV \tLogon ID:\t\t0x8F40F4  Member: \tSecurity ID:\t\tS-1-5-21-[REDACTED] \tAccount Name:\t\tCN=hdv-labuser,CN=Users,DC=ad,DC=hdv,DC=test  Group: \tSecurity ID:\t\tS-1-5-21-[REDACTED] \tGroup Name:\t\tHDV-Groupe-Surveille \tGroup Domain:\t\tHDV  Additional Information: \tPrivileges:\t\t-&quot;,
+    &quot;Role&quot;: &quot;&quot;,
+    &quot;Source&quot;: &quot;Microsoft-Windows-Security-Auditing&quot;,
+    &quot;SourceSystem&quot;: &quot;OpsManager&quot;,
+    &quot;TenantId&quot;: &quot;[REDACTED]&quot;,
+    &quot;TimeGenerated&quot;: &quot;2026-12-29T17:06:24.7703469Z&quot;,
+    &quot;Type&quot;: &quot;Event&quot;,
+    &quot;UserName&quot;: &quot;N/A&quot;,
+    &quot;_ResourceId&quot;: &quot;/subscriptions/[REDACTED]/resourcegroups/rg-hdv-lab/providers/microsoft.hybridcompute/machines/wec22&quot;,
+    &quot;_table&quot;: &quot;Event&quot;
+  }
+]</pre>
+<h4>DET-AD-003 L2 — matched=True rows=1 adapter=log_analytics_sentinel</h4><p class="muted">Window: 2026-12-29T17:06:20+00:00 → 2026-12-29T17:18:02.135387+00:00; rule query matched</p><pre>let PrivilegedGroups = _GetWatchlist(&quot;HDV_PrivilegedADGroups&quot;)
+    | project GroupName = tolower(tostring(GroupName));
+HDV_NormalizeWindowsEvent()
+| where EventID in (4728, 4732, 4756)
+| where isnotempty(TargetUserName)
+| where tolower(TargetUserName) in (PrivilegedGroups)
+| extend ActorName = SubjectUserName,
+    ActorDomain = SubjectDomainName,
+    ActorSid = SubjectUserSid,
+    GroupName = TargetUserName,
+    GroupSid = TargetSid
+| project TimeGenerated, Computer, EventID, SourceTable, ActorName, ActorDomain, ActorSid,
+    GroupName, GroupSid, MemberName, MemberSid
+</pre>
+<pre>[
+  {
+    &quot;ActorDomain&quot;: &quot;HDV&quot;,
+    &quot;ActorName&quot;: &quot;Administrator&quot;,
+    &quot;ActorSid&quot;: &quot;S-1-5-21-[REDACTED]&quot;,
+    &quot;Computer&quot;: &quot;DC01.ad.hdv.test&quot;,
+    &quot;EventID&quot;: 4728,
+    &quot;GroupName&quot;: &quot;HDV-Groupe-Surveille&quot;,
+    &quot;GroupSid&quot;: &quot;S-1-5-21-[REDACTED]&quot;,
+    &quot;MemberName&quot;: &quot;CN=hdv-labuser,CN=Users,DC=ad,DC=hdv,DC=test&quot;,
+    &quot;MemberSid&quot;: &quot;S-1-5-21-[REDACTED]&quot;,
+    &quot;SourceTable&quot;: &quot;Event&quot;,
+    &quot;TimeGenerated&quot;: &quot;2026-12-29T17:06:24.7703469Z&quot;
+  }
+]</pre>
+<h4>DET-AD-003 L3 — matched=True rows=1 adapter=log_analytics_sentinel</h4><p class="muted">Window: 2026-12-29T17:06:20+00:00 → 2026-12-29T17:18:02.135387+00:00; 1 correlated alert(s) out of 1 in window</p><pre>SecurityAlert | where (AlertType =~ &quot;0fe06a29-b784-4b77-ae4d-d4a51a15f937&quot; or AlertType endswith &quot;_0fe06a29-b784-4b77-ae4d-d4a51a15f937&quot;) and TimeGenerated in run window</pre>
+<pre>[
+  {
+    &quot;AlertLink&quot;: &quot;&quot;,
+    &quot;AlertName&quot;: &quot;HDV privileged AD group membership change: HDV-Groupe-Surveille&quot;,
+    &quot;AlertSeverity&quot;: &quot;High&quot;,
+    &quot;AlertType&quot;: &quot;[REDACTED]_0fe06a29-b784-4b77-ae4d-d4a51a15f937&quot;,
+    &quot;CompromisedEntity&quot;: &quot;&quot;,
+    &quot;ConfidenceLevel&quot;: &quot;&quot;,
+    &quot;ConfidenceScore&quot;: null,
+    &quot;Description&quot;: &quot;Member added to privileged AD group HDV-Groupe-Surveille on DC01.ad.hdv.test (event 4728).&quot;,
+    &quot;DisplayName&quot;: &quot;HDV privileged AD group membership change: HDV-Groupe-Surveille&quot;,
+    &quot;EndTime&quot;: &quot;2026-12-29T17:06:24.7703469Z&quot;,
+    &quot;Entities&quot;: &quot;[{\&quot;$id\&quot;:\&quot;3\&quot;,\&quot;Name\&quot;:\&quot;Administrator\&quot;,\&quot;NTDomain\&quot;:\&quot;HDV\&quot;,\&quot;Sid\&quot;:\&quot;S-1-5-21-[REDACTED]\&quot;,\&quot;IsDomainJoined\&quot;:true,\&quot;Type\&quot;:\&quot;account\&quot;,\&quot;AccountName\&quot;:\&quot;Administrator\&quot;},{\&quot;$id\&quot;:\&quot;4\&quot;,\&quot;HostName\&quot;:\&quot;DC01.ad.hdv.test\&quot;,\&quot;Type\&quot;:\&quot;host\&quot;}]&quot;,
+    &quot;ExtendedLinks&quot;: &quot;&quot;,
+    &quot;ExtendedProperties&quot;: &quot;{\&quot;Query Period\&quot;:\&quot;00:15:00\&quot;,\&quot;Trigger Operator\&quot;:\&quot;GreaterThan\&quot;,\&quot;Trigger Threshold\&quot;:\&quot;0\&quot;,\&quot;Correlation Id\&quot;:\&quot;[REDACTED_GUID]\&quot;,\&quot;Search Query Results Overall Count\&quot;:\&quot;1\&quot;,\&quot;Data Sources\&quot;:\&quot;[\\\&quot;law-hdv-lab-fr\\\&quot;]\&quot;,\&quot;Query\&quot;:\&quot;// The query_now parameter represents the time (in UTC) at which the scheduled analytics rule ran to produce this alert.\\nset query_now = datetime(2026-12-29T17:10:31.0613413Z);\\nlet PrivilegedGroups = _GetWatchlist(\\\&quot;HDV_PrivilegedADGroups\\\&quot;)\\n    | project GroupName = tolower(tostring(GroupName));\\nHDV_NormalizeWindowsEvent()\\n| where EventID in (4728, 4732, 4756)\\n| where isnotempty(TargetUserName)\\n| where tolower(TargetUserName) in (PrivilegedGroups)\\n| extend ActorName = SubjectUserName,\\n    ActorDomain = SubjectDomainName,\\n    ActorSid = SubjectUserSid,\\n    GroupName = TargetUserName,\\n    GroupSid = TargetSid\\n| project TimeGenerated, Computer, EventID, SourceTable, ActorName, ActorDomain, ActorSid,\\n    GroupName, GroupSid, MemberName, MemberSid\&quot;,\&quot;Query Start Time UTC\&quot;:\&quot;2026-12-29 16:55:31Z\&quot;,\&quot;Query End Time UTC\&quot;:\&quot;2026-12-29 17:10:32Z\&quot;,\&quot;Custom Details\&quot;:\&quot;{\\n  \\\&quot;EventID\\\&quot;: [\\n    \\\&quot;4728\\\&quot;\\n  ],\\n  \\\&quot;SourceTable\\\&quot;: [\\n    \\\&quot;Event\\\&quot;\\n  ],\\n  \\\&quot;GroupName\\\&quot;: [\\n    \\\&quot;HDV-Groupe-Surveille\\\&quot;\\n  ],\\n  \\\&quot;GroupSid\\\&quot;: [\\n    \\\&quot;S-1-5-21-[REDACTED]\\\&quot;\\n  ],\\n  \\\&quot;MemberName\\\&quot;: [\\n    \\\&quot;CN=hdv-labuser,CN=Users,DC=ad,DC=hdv,DC=test\\\&quot;\\n  ],\\n  \\\&quot;MemberSid\\\&quot;: [\\n    \\\&quot;S-1-5-21-[REDACTED]\\\&quot;\\n  ]\\n}\&quot;,\&quot;Analytic Rule Ids\&quot;:\&quot;[\\\&quot;0fe06a29-b784-4b77-ae4d-d4a51a15f937\\\&quot;]\&quot;,\&quot;Event Grouping\&quot;:\&quot;SingleAlert\&quot;,\&quot;Analytic Rule Name\&quot;:\&quot;HDV - Member added to a privileged AD group\&quot;,\&quot;ProcessedBySentinel\&quot;:\&quot;True\&quot;,\&quot;Alert generation status\&quot;:\&quot;Full alert created\&quot;}&quot;,
+    &quot;IsIncident&quot;: false,
+    &quot;ProcessingEndTime&quot;: &quot;2026-12-29T17:15:33.1651472Z&quot;,
+    &quot;ProductComponentName&quot;: &quot;Scheduled Alerts&quot;,
+    &quot;ProductName&quot;: &quot;Azure Sentinel&quot;,
+    &quot;ProviderName&quot;: &quot;ASI Scheduled Alerts&quot;,
+    &quot;RemediationSteps&quot;: &quot;&quot;,
+    &quot;ResourceId&quot;: &quot;&quot;,
+    &quot;SourceComputerId&quot;: &quot;&quot;,
+    &quot;SourceSystem&quot;: &quot;Detection&quot;,
+    &quot;StartTime&quot;: &quot;2026-12-29T17:06:24.7703469Z&quot;,
+    &quot;Status&quot;: &quot;New&quot;,
+    &quot;SubTechniques&quot;: &quot;&quot;,
+    &quot;SystemAlertId&quot;: &quot;51082f75-9100-7f92-4b6f-d7f6a8c1a385&quot;,
+    &quot;Tactics&quot;: &quot;Persistence, PrivilegeEscalation&quot;,
+    &quot;Techniques&quot;: &quot;[\&quot;T1098\&quot;]&quot;,
+    &quot;TenantId&quot;: &quot;[REDACTED]&quot;,
+    &quot;TimeGenerated&quot;: &quot;2026-12-29T17:15:35.5806253Z&quot;,
+    &quot;Type&quot;: &quot;SecurityAlert&quot;,
+    &quot;VendorName&quot;: &quot;Microsoft&quot;,
+    &quot;VendorOriginalId&quot;: &quot;[REDACTED_GUID]&quot;,
+    &quot;WorkspaceResourceGroup&quot;: &quot;rg-hdv-lab&quot;,
+    &quot;WorkspaceSubscriptionId&quot;: &quot;[REDACTED]&quot;
+  }
+]</pre>
+<h3>Incident checks (separate from verdict)</h3><table><thead><tr><th>Detection</th><th>Expected</th><th>Status</th><th>Reason</th><th>Alert</th><th>Incident</th><th>Detail</th></tr></thead><tbody>
+<tr><td><code>DET-AD-003</code></td><td>True</td><td class="PASS">PASS</td><td><code>-</code></td><td>51082f75-9100-7f92-4b6f-d7f6a8c1a385</td><td>13</td><td>incident contains the correlated alert</td></tr>
+</tbody></table>
+<h2>Maturity derived from evidence</h2>
+<table><thead><tr><th>Detection</th><th>Version</th><th>Status</th><th>Linked scenarios</th><th>Maturity</th></tr></thead><tbody>
+<tr><td><code>DET-AD-001</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-001</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-AD-002</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-002</td><td><strong>validated</strong></td></tr>
+<tr><td><code>DET-AD-003</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-003</td><td><strong>validated</strong></td></tr>
+<tr><td><code>DET-AZ-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-ENTRA-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-ENTRA-002</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-HYB-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-HYB-002</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+</tbody></table>
+<h2>ATT&amp;CK coverage</h2>
+<table><thead><tr><th>Technique</th><th>Tactic</th><th>Score</th><th>Comment</th></tr></thead><tbody>
+<tr><td><code>T1003.006</code></td><td>CredentialAccess</td><td>0</td><td>DET-AD-001 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1078.004</code></td><td>DefenseEvasion</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>InitialAccess</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>Persistence</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098</code></td><td>Persistence</td><td>2</td><td>DET-AD-003 · maturity=validated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1098</code></td><td>PrivilegeEscalation</td><td>2</td><td>DET-AD-003 · maturity=validated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1098.001</code></td><td>Persistence</td><td>0</td><td>DET-ENTRA-001 · maturity=unvalidated · version=0.1.0 · status=draft; DET-HYB-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.001</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-ENTRA-001 · maturity=unvalidated · version=0.1.0 · status=draft; DET-HYB-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.003</code></td><td>Persistence</td><td>0</td><td>DET-ENTRA-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.003</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-ENTRA-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1558.003</code></td><td>CredentialAccess</td><td>2</td><td>DET-AD-002 · maturity=validated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1685.002</code></td><td>DefenseEvasion</td><td>0</td><td>DET-AZ-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+</tbody></table>
+</body></html>

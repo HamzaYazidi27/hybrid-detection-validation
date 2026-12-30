@@ -1,0 +1,152 @@
+{
+  "description": "Coverage and evidence-derived maturity for HDV detections (offline report).",
+  "domain": "enterprise-attack",
+  "gradient": {
+    "colors": [
+      "#9e9e9e",
+      "#c62828",
+      "#66bb6a",
+      "#2e7d32"
+    ],
+    "maxValue": 3,
+    "minValue": 0
+  },
+  "legendItems": [
+    {
+      "color": "#9e9e9e",
+      "label": "unvalidated"
+    },
+    {
+      "color": "#66bb6a",
+      "label": "validated"
+    },
+    {
+      "color": "#2e7d32",
+      "label": "stable"
+    },
+    {
+      "color": "#c62828",
+      "label": "failing"
+    },
+    {
+      "color": "#c62828",
+      "label": "regressed"
+    },
+    {
+      "color": "#616161",
+      "label": "deprecated"
+    }
+  ],
+  "name": "HDV Detection Validation Coverage",
+  "techniques": [
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-AD-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=ready",
+      "enabled": true,
+      "score": 0,
+      "tactic": "CredentialAccess",
+      "techniqueID": "T1003.006"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-HYB-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "DefenseEvasion",
+      "techniqueID": "T1078.004"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-HYB-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "InitialAccess",
+      "techniqueID": "T1078.004"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-HYB-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "Persistence",
+      "techniqueID": "T1078.004"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-HYB-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "PrivilegeEscalation",
+      "techniqueID": "T1078.004"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-AD-003 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=ready",
+      "enabled": true,
+      "score": 0,
+      "tactic": "Persistence",
+      "techniqueID": "T1098"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-AD-003 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=ready",
+      "enabled": true,
+      "score": 0,
+      "tactic": "PrivilegeEscalation",
+      "techniqueID": "T1098"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-ENTRA-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft; DET-HYB-002 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "Persistence",
+      "techniqueID": "T1098.001"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-ENTRA-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft; DET-HYB-002 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "PrivilegeEscalation",
+      "techniqueID": "T1098.001"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-ENTRA-002 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "Persistence",
+      "techniqueID": "T1098.003"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-ENTRA-002 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "PrivilegeEscalation",
+      "techniqueID": "T1098.003"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-AD-002 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=ready",
+      "enabled": true,
+      "score": 0,
+      "tactic": "CredentialAccess",
+      "techniqueID": "T1558.003"
+    },
+    {
+      "color": "#9e9e9e",
+      "comment": "DET-AZ-001 \u00b7 maturity=unvalidated \u00b7 version=0.1.0 \u00b7 status=draft",
+      "enabled": true,
+      "score": 0,
+      "tactic": "DefenseEvasion",
+      "techniqueID": "T1685.002"
+    }
+  ],
+  "versions": {
+    "attack": "20.1",
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  }
+}

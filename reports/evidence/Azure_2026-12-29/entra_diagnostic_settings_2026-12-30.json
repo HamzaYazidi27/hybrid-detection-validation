@@ -1,0 +1,119 @@
+{
+  "value": [
+    {
+      "name": "diag-entra-hdv-lab",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "properties": {
+        "logs": [
+          {
+            "category": "AuditLogs",
+            "enabled": true
+          },
+          {
+            "category": "SignInLogs",
+            "enabled": true
+          },
+          {
+            "category": "NonInteractiveUserSignInLogs",
+            "enabled": true
+          },
+          {
+            "category": "ServicePrincipalSignInLogs",
+            "enabled": true
+          },
+          {
+            "category": "ManagedIdentitySignInLogs",
+            "enabled": true
+          },
+          {
+            "category": "ProvisioningLogs",
+            "enabled": true
+          },
+          {
+            "category": "ADFSSignInLogs",
+            "enabled": false
+          },
+          {
+            "category": "RiskyUsers",
+            "enabled": false
+          },
+          {
+            "category": "UserRiskEvents",
+            "enabled": false
+          },
+          {
+            "category": "NetworkAccessTrafficLogs",
+            "enabled": false
+          },
+          {
+            "category": "RiskyServicePrincipals",
+            "enabled": false
+          },
+          {
+            "category": "ServicePrincipalRiskEvents",
+            "enabled": false
+          },
+          {
+            "category": "EnrichedOffice365AuditLogs",
+            "enabled": false
+          },
+          {
+            "category": "MicrosoftGraphActivityLogs",
+            "enabled": true
+          },
+          {
+            "category": "RemoteNetworkHealthLogs",
+            "enabled": false
+          },
+          {
+            "category": "NetworkAccessAlerts",
+            "enabled": false
+          },
+          {
+            "category": "NetworkAccessConnectionEvents",
+            "enabled": false
+          },
+          {
+            "category": "MicrosoftServicePrincipalSignInLogs",
+            "enabled": false
+          },
+          {
+            "category": "AzureADGraphActivityLogs",
+            "enabled": false
+          },
+          {
+            "category": "NetworkAccessGenerativeAIInsights",
+            "enabled": false
+          },
+          {
+            "category": "GraphNotificationsActivityLogs",
+            "enabled": false
+          },
+          {
+            "category": "RiskyAgents",
+            "enabled": false
+          },
+          {
+            "category": "AgentRiskEvents",
+            "enabled": false
+          },
+          {
+            "category": "MicrosoftGraphPolicyLogs",
+            "enabled": false
+          },
+          {
+            "category": "PreAuthenticationDiscoveryLogs",
+            "enabled": false
+          },
+          {
+            "category": "B2CRequestLogs",
+            "enabled": false
+          }
+        ],
+        "workspaceId": "[REDACTED]",
+        "destinationWorkspaceName": "law-hdv-lab-fr",
+        "logAnalyticsDestinationType": null
+      }
+    }
+  ]
+}

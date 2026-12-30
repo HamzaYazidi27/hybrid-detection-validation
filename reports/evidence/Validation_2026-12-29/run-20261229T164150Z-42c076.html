@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HDV validation report</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;margin:2rem;line-height:1.45;color:#1f2937}table{border-collapse:collapse;width:100%;margin:0.75rem 0 1.5rem}th,td{border:1px solid #d1d5db;padding:0.4rem 0.55rem;text-align:left;vertical-align:top}th{background:#f3f4f6}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.85rem}pre{background:#f9fafb;border:1px solid #e5e7eb;padding:0.75rem;overflow:auto;white-space:pre-wrap}.PASS{color:#166534;font-weight:600}.FAIL{color:#b91c1c;font-weight:600}.INCONCLUSIVE{color:#92400e;font-weight:600}.muted{color:#6b7280}</style></head><body>
+<h1>HDV validation report</h1>
+<p class="muted">Selected run: <code>20261229T164150Z-42c076</code></p>
+<h2>Run <code>20261229T164150Z-42c076</code> — SCN-AD-002</h2>
+<ul>
+<li>Status: <strong>EVALUATED</strong></li>
+<li>Overall verdict: <strong class="PASS">PASS</strong></li>
+<li>Primary reason: <code>-</code> </li>
+<li>Marker: <code>HDV-20261229T164150Z-42c076</code></li>
+<li>Operator: hamza; Approved: False</li>
+<li>Started: 2026-12-29T16:29:45+00:00; Finished: 2026-12-29T16:42:00.595587+00:00</li>
+<li>Cleanup: NOT_REQUIRED; Lab state after run: CLEAN</li>
+<li>Detail: -</li>
+</ul>
+<h3>Executions</h3><table><thead><tr><th>#</th><th>Phase</th><th>Script</th><th>Status</th><th>Exit</th><th>Started</th><th>Finished</th><th>Args / error</th></tr></thead><tbody>
+<tr><td>1</td><td>scenario</td><td><code>scenarios/scripts/ad/Request-LabRc4ServiceTicket.ps1</code></td><td>success</td><td>0</td><td>2026-12-29T16:29:45+00:00</td><td>2026-12-29T16:29:48+00:00</td><td>-ServiceAccount svc-hdv-spn</td></tr>
+</tbody></table>
+<h3>Verdicts</h3><table><thead><tr><th>Detection</th><th>Version</th><th>Expected</th><th>Verdict</th><th>Reason</th><th>Evidence complete</th><th>Detail</th></tr></thead><tbody>
+<tr><td><code>DET-AD-002</code></td><td>0.1.0</td><td>alert</td><td class="PASS">PASS</td><td><code>-</code></td><td>True</td><td>L1 raw telemetry, L2 rule query and L3 correlated alert all matched</td></tr>
+</tbody></table>
+<h3>Layer evidence</h3>
+<h4>DET-AD-002 L1 — matched=True rows=1 adapter=log_analytics_sentinel</h4><p class="muted">Window: 2026-12-29T16:29:45+00:00 → 2026-12-29T16:41:50.059160+00:00; raw telemetry rows matched</p><pre>Event
+| where TimeGenerated between (datetime(2026-12-29T16:29:45Z) .. datetime(2026-12-29T16:41:50.059160Z))
+| where EventID in (4769)</pre>
+<pre>[
+  {
+    &quot;AzureDeploymentID&quot;: &quot;&quot;,
+    &quot;Computer&quot;: &quot;DC01.ad.hdv.test&quot;,
+    &quot;EventCategory&quot;: 14337,
+    &quot;EventData&quot;: &quot;&lt;DataItem Type=\&quot;System.XmlData\&quot; time=\&quot;2026-12-29T16:29:47.8554592Z\&quot; sourceHealthServiceId=\&quot;[REDACTED_GUID]\&quot;&gt;&lt;EventData xmlns=\&quot;http://schemas.microsoft.com/win/2004/08/events/event\&quot;&gt;&lt;Data Name=\&quot;TargetUserName\&quot;&gt;[REDACTED_UPN]&lt;/Data&gt;&lt;Data Name=\&quot;TargetDomainName\&quot;&gt;AD.HDV.TEST&lt;/Data&gt;&lt;Data Name=\&quot;ServiceName\&quot;&gt;svc-hdv-spn&lt;/Data&gt;&lt;Data Name=\&quot;ServiceSid\&quot;&gt;S-1-5-21-[REDACTED]&lt;/Data&gt;&lt;Data Name=\&quot;TicketOptions\&quot;&gt;0x40810000&lt;/Data&gt;&lt;Data Name=\&quot;TicketEncryptionType\&quot;&gt;0x17&lt;/Data&gt;&lt;Data Name=\&quot;IpAddress\&quot;&gt;::1&lt;/Data&gt;&lt;Data Name=\&quot;IpPort\&quot;&gt;0&lt;/Data&gt;&lt;Data Name=\&quot;Status\&quot;&gt;0x0&lt;/Data&gt;&lt;Data Name=\&quot;LogonGuid\&quot;&gt;{[REDACTED_GUID]}&lt;/Data&gt;&lt;Data Name=\&quot;TransmittedServices\&quot;&gt;-&lt;/Data&gt;&lt;Data Name=\&quot;RequestTicketHash\&quot;&gt;Xp8Gam1KkfEmrssxINKIoixODcNHqR3dX3wqRZp0N74=&lt;/Data&gt;&lt;Data Name=\&quot;ResponseTicketHash\&quot;&gt;IxGwIIiXaWRa8lPi4h0JR1Le7LB3IFUcJFSC/Ulq8hs=&lt;/Data&gt;&lt;Data Name=\&quot;AccountSupportedEncryptionTypes\&quot;&gt;0x0 (N/A)&lt;/Data&gt;&lt;Data Name=\&quot;AccountAvailableKeys\&quot;&gt;N/A&lt;/Data&gt;&lt;Data Name=\&quot;ServiceSupportedEncryptionTypes\&quot;&gt;0x4 (RC4)&lt;/Data&gt;&lt;Data Name=\&quot;ServiceAvailableKeys\&quot;&gt;RC4, AES128-SHA96, AES256-SHA96, AES128-SHA256, AES256-SHA384&lt;/Data&gt;&lt;Data Name=\&quot;DCSupportedEncryptionTypes\&quot;&gt;0x0 (N/A)&lt;/Data&gt;&lt;Data Name=\&quot;DCAvailableKeys\&quot;&gt;RC4, AES128-SHA96, AES256-SHA96&lt;/Data&gt;&lt;Data Name=\&quot;ClientAdvertizedEncryptionTypes\&quot;&gt; \t\tAES256-CTS-HMAC-SHA1-96 \t\tAES128-CTS-HMAC-SHA1-96 \t\tRC4-HMAC-NT \t\tRC4-HMAC-NT-EXP \t\tRC4-HMAC-OLD-EXP&lt;/Data&gt;&lt;Data Name=\&quot;SessionKeyEncryptionType\&quot;&gt;0x17&lt;/Data&gt;&lt;/EventData&gt;&lt;/DataItem&gt;&quot;,
+    &quot;EventID&quot;: 4769,
+    &quot;EventLevel&quot;: 0,
+    &quot;EventLevelName&quot;: &quot;Information&quot;,
+    &quot;EventLog&quot;: &quot;Security&quot;,
+    &quot;MG&quot;: &quot;00000000-0000-0000-0000-000000000001&quot;,
+    &quot;ManagementGroupName&quot;: &quot;AOI-[REDACTED]&quot;,
+    &quot;Message&quot;: &quot;&quot;,
+    &quot;ParameterXml&quot;: &quot;&lt;Param&gt;[REDACTED_UPN]&lt;/Param&gt;&lt;Param&gt;AD.HDV.TEST&lt;/Param&gt;&lt;Param&gt;svc-hdv-spn&lt;/Param&gt;&lt;Param&gt;S-1-5-21-[REDACTED]&lt;/Param&gt;&lt;Param&gt;0x40810000&lt;/Param&gt;&lt;Param&gt;0x17&lt;/Param&gt;&lt;Param&gt;::1&lt;/Param&gt;&lt;Param&gt;0&lt;/Param&gt;&lt;Param&gt;0x0&lt;/Param&gt;&lt;Param&gt;{[REDACTED_GUID]}&lt;/Param&gt;&lt;Param&gt;-&lt;/Param&gt;&lt;Param&gt;Xp8Gam1KkfEmrssxINKIoixODcNHqR3dX3wqRZp0N74=&lt;/Param&gt;&lt;Param&gt;IxGwIIiXaWRa8lPi4h0JR1Le7LB3IFUcJFSC/Ulq8hs=&lt;/Param&gt;&lt;Param&gt;0x0 (N/A)&lt;/Param&gt;&lt;Param&gt;N/A&lt;/Param&gt;&lt;Param&gt;0x4 (RC4)&lt;/Param&gt;&lt;Param&gt;RC4, AES128-SHA96, AES256-SHA96, AES128-SHA256, AES256-SHA384&lt;/Param&gt;&lt;Param&gt;0x0 (N/A)&lt;/Param&gt;&lt;Param&gt;RC4, AES128-SHA96, AES256-SHA96&lt;/Param&gt;&lt;Param&gt; \t\tAES256-CTS-HMAC-SHA1-96 \t\tAES128-CTS-HMAC-SHA1-96 \t\tRC4-HMAC-NT \t\tRC4-HMAC-NT-EXP \t\tRC4-HMAC-OLD-EXP&lt;/Param&gt;&lt;Param&gt;0x17&lt;/Param&gt;&quot;,
+    &quot;RenderedDescription&quot;: &quot;A Kerberos service ticket was requested.  Account Information: \tAccount Name:\t\t[REDACTED_UPN] \tAccount Domain:\t\tAD.HDV.TEST \tLogon GUID:\t\t{[REDACTED_GUID]} \tMSDS-SupportedEncryptionTypes:\t0x0 (N/A) \tAvailable Keys:\tN/A  Service Information: \tService Name:\t\tsvc-hdv-spn \tService ID:\t\tS-1-5-21-[REDACTED] \tMSDS-SupportedEncryptionTypes:\t0x4 (RC4) \tAvailable Keys:\tRC4, AES128-SHA96, AES256-SHA96, AES128-SHA256, AES256-SHA384  Domain Controller Information: \tMSDS-SupportedEncryptionTypes:\t0x0 (N/A) \tAvailable Keys:\tRC4, AES128-SHA96, AES256-SHA96  Network Information: \tClient Address:\t\t::1 \tClient Port:\t\t0 \tAdvertized Etypes:\t \t\tAES256-CTS-HMAC-SHA1-96 \t\tAES128-CTS-HMAC-SHA1-96 \t\tRC4-HMAC-NT \t\tRC4-HMAC-NT-EXP \t\tRC4-HMAC-OLD-EXP  Additional Information: \tTicket Options:\t\t0x40810000 \tTicket Encryption Type:\t0x17 \tSession Encryption Type:\t0x17 \tFailure Code:\t\t0x0 \tTransited Services:\t-  Ticket information \tRequest ticket hash:\t\tXp8Gam1KkfEmrssxINKIoixODcNHqR3dX3wqRZp0N74= \tResponse ticket hash:\t\tIxGwIIiXaWRa8lPi4h0JR1Le7LB3IFUcJFSC/Ulq8hs=  This event is generated every time access is requested to a resource such as a computer or a Windows service.  The service name indicates the resource to which access was requested.  This event can be correlated with Windows logon events by comparing the Logon GUID fields in each event.  The logon event occurs on the machine that was accessed, which is often a different machine than the domain controller which issued the service ticket.  Pre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.&quot;,
+    &quot;Role&quot;: &quot;&quot;,
+    &quot;Source&quot;: &quot;Microsoft-Windows-Security-Auditing&quot;,
+    &quot;SourceSystem&quot;: &quot;OpsManager&quot;,
+    &quot;TenantId&quot;: &quot;[REDACTED]&quot;,
+    &quot;TimeGenerated&quot;: &quot;2026-12-29T16:29:47.8554592Z&quot;,
+    &quot;Type&quot;: &quot;Event&quot;,
+    &quot;UserName&quot;: &quot;N/A&quot;,
+    &quot;_ResourceId&quot;: &quot;/subscriptions/[REDACTED]/resourcegroups/rg-hdv-lab/providers/microsoft.hybridcompute/machines/wec22&quot;,
+    &quot;_table&quot;: &quot;Event&quot;
+  }
+]</pre>
+<h4>DET-AD-002 L2 — matched=True rows=1 adapter=log_analytics_sentinel</h4><p class="muted">Window: 2026-12-29T16:29:45+00:00 → 2026-12-29T16:41:50.059160+00:00; rule query matched</p><pre>HDV_NormalizeWindowsEvent()
+| where EventID == 4769
+| extend TicketEncryptionType = tolower(tostring(TicketEncryptionType))
+| where TicketEncryptionType in (&quot;0x17&quot;, &quot;0x18&quot;)
+| where isnotempty(ServiceName)
+| where ServiceName !endswith &quot;$&quot; and ServiceName !~ &quot;krbtgt&quot;
+| where TargetUserName !endswith &quot;$&quot;
+| summarize RequestCount = count(), Services = make_set(ServiceName, 50),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by TargetUserName, IpAddress, Computer
+</pre>
+<pre>[
+  {
+    &quot;Computer&quot;: &quot;DC01.ad.hdv.test&quot;,
+    &quot;FirstSeen&quot;: &quot;2026-12-29T16:29:47.8554592Z&quot;,
+    &quot;IpAddress&quot;: &quot;::1&quot;,
+    &quot;LastSeen&quot;: &quot;2026-12-29T16:29:47.8554592Z&quot;,
+    &quot;RequestCount&quot;: 1,
+    &quot;Services&quot;: &quot;[\&quot;svc-hdv-spn\&quot;]&quot;,
+    &quot;TargetUserName&quot;: &quot;[REDACTED_UPN]&quot;
+  }
+]</pre>
+<h4>DET-AD-002 L3 — matched=True rows=2 adapter=log_analytics_sentinel</h4><p class="muted">Window: 2026-12-29T16:29:45+00:00 → 2026-12-29T16:41:50.059160+00:00; 2 correlated alert(s) out of 2 in window</p><pre>SecurityAlert | where (AlertType =~ &quot;e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7&quot; or AlertType endswith &quot;_e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7&quot;) and TimeGenerated in run window</pre>
+<pre>[
+  {
+    &quot;AlertLink&quot;: &quot;&quot;,
+    &quot;AlertName&quot;: &quot;Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)&quot;,
+    &quot;AlertSeverity&quot;: &quot;Medium&quot;,
+    &quot;AlertType&quot;: &quot;[REDACTED]_e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7&quot;,
+    &quot;CompromisedEntity&quot;: &quot;&quot;,
+    &quot;ConfidenceLevel&quot;: &quot;&quot;,
+    &quot;ConfidenceScore&quot;: null,
+    &quot;Description&quot;: &quot;Detects Kerberos service ticket requests (4769) for non-computer service accounts where the ticket was issued with RC4 encryption (0x17 or 0x18). Telemetry 4769 is forwarded by WEC22/AMA into the Event table through the DCR ForwardedEvents filter. A real 4769 0x17 event for the lab SPN account was observed on 2026-12-28 and the rule is linked to SCN-AD-002 for validation.&quot;,
+    &quot;DisplayName&quot;: &quot;Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)&quot;,
+    &quot;EndTime&quot;: &quot;2026-12-29T16:35:36.2767251Z&quot;,
+    &quot;Entities&quot;: &quot;[{\&quot;$id\&quot;:\&quot;3\&quot;,\&quot;Name\&quot;:\&quot;[REDACTED_UPN]\&quot;,\&quot;UPNSuffix\&quot;:\&quot;AD.HDV.TEST\&quot;,\&quot;IsDomainJoined\&quot;:true,\&quot;Type\&quot;:\&quot;account\&quot;,\&quot;UserPrincipalName\&quot;:\&quot;[REDACTED_UPN]\&quot;,\&quot;AccountName\&quot;:\&quot;Administrator\&quot;},{\&quot;$id\&quot;:\&quot;4\&quot;,\&quot;Address\&quot;:\&quot;::1\&quot;,\&quot;Type\&quot;:\&quot;ip\&quot;},{\&quot;$id\&quot;:\&quot;5\&quot;,\&quot;HostName\&quot;:\&quot;DC01.ad.hdv.test\&quot;,\&quot;Type\&quot;:\&quot;host\&quot;}]&quot;,
+    &quot;ExtendedLinks&quot;: &quot;&quot;,
+    &quot;ExtendedProperties&quot;: &quot;{\&quot;Query Period\&quot;:\&quot;00:10:00\&quot;,\&quot;Trigger Operator\&quot;:\&quot;GreaterThan\&quot;,\&quot;Trigger Threshold\&quot;:\&quot;0\&quot;,\&quot;Correlation Id\&quot;:\&quot;[REDACTED_GUID]\&quot;,\&quot;Search Query Results Overall Count\&quot;:\&quot;1\&quot;,\&quot;Data Sources\&quot;:\&quot;[\\\&quot;law-hdv-lab-fr\\\&quot;]\&quot;,\&quot;Query\&quot;:\&quot;// The query_now parameter represents the time (in UTC) at which the scheduled analytics rule ran to produce this alert.\\nset query_now = datetime(2026-12-29T16:35:36.2767251Z);\\nHDV_NormalizeWindowsEvent()\\n| where EventID == 4769\\n| extend TicketEncryptionType = tolower(tostring(TicketEncryptionType))\\n| where TicketEncryptionType in (\\\&quot;0x17\\\&quot;, \\\&quot;0x18\\\&quot;)\\n| where isnotempty(ServiceName)\\n| where ServiceName !endswith \\\&quot;$\\\&quot; and ServiceName !~ \\\&quot;krbtgt\\\&quot;\\n| where TargetUserName !endswith \\\&quot;$\\\&quot;\\n| summarize RequestCount = count(), Services = make_set(ServiceName, 50),\\n    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\\n    by TargetUserName, IpAddress, Computer\&quot;,\&quot;Query Start Time UTC\&quot;:\&quot;2026-12-29 16:25:36Z\&quot;,\&quot;Query End Time UTC\&quot;:\&quot;2026-12-29 16:35:37Z\&quot;,\&quot;Custom Details\&quot;:\&quot;{\\n  \\\&quot;RequestCount\\\&quot;: [\\n    \\\&quot;1\\\&quot;\\n  ],\\n  \\\&quot;Services\\\&quot;: [\\n    \\\&quot;[\\\\\\\&quot;svc-hdv-spn\\\\\\\&quot;]\\\&quot;\\n  ]\\n}\&quot;,\&quot;Analytic Rule Ids\&quot;:\&quot;[\\\&quot;e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7\\\&quot;]\&quot;,\&quot;Event Grouping\&quot;:\&quot;SingleAlert\&quot;,\&quot;Analytic Rule Name\&quot;:\&quot;Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)\&quot;,\&quot;ProcessedBySentinel\&quot;:\&quot;True\&quot;,\&quot;Alert generation status\&quot;:\&quot;Full alert created\&quot;}&quot;,
+    &quot;IsIncident&quot;: false,
+    &quot;ProcessingEndTime&quot;: &quot;2026-12-29T16:40:37.5229456Z&quot;,
+    &quot;ProductComponentName&quot;: &quot;Scheduled Alerts&quot;,
+    &quot;ProductName&quot;: &quot;Azure Sentinel&quot;,
+    &quot;ProviderName&quot;: &quot;ASI Scheduled Alerts&quot;,
+    &quot;RemediationSteps&quot;: &quot;&quot;,
+    &quot;ResourceId&quot;: &quot;&quot;,
+    &quot;SourceComputerId&quot;: &quot;&quot;,
+    &quot;SourceSystem&quot;: &quot;Detection&quot;,
+    &quot;StartTime&quot;: &quot;2026-12-29T16:25:36.2767251Z&quot;,
+    &quot;Status&quot;: &quot;New&quot;,
+    &quot;SubTechniques&quot;: &quot;&quot;,
+    &quot;SystemAlertId&quot;: &quot;dc10d999-38bf-3da4-8c13-1e7a4d717c3f&quot;,
+    &quot;Tactics&quot;: &quot;CredentialAccess&quot;,
+    &quot;Techniques&quot;: &quot;[\&quot;T1558\&quot;]&quot;,
+    &quot;TenantId&quot;: &quot;[REDACTED]&quot;,
+    &quot;TimeGenerated&quot;: &quot;2026-12-29T16:40:40.921513Z&quot;,
+    &quot;Type&quot;: &quot;SecurityAlert&quot;,
+    &quot;VendorName&quot;: &quot;Microsoft&quot;,
+    &quot;VendorOriginalId&quot;: &quot;[REDACTED_GUID]&quot;,
+    &quot;WorkspaceResourceGroup&quot;: &quot;rg-hdv-lab&quot;,
+    &quot;WorkspaceSubscriptionId&quot;: &quot;[REDACTED]&quot;
+  },
+  {
+    &quot;AlertLink&quot;: &quot;&quot;,
+    &quot;AlertName&quot;: &quot;Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)&quot;,
+    &quot;AlertSeverity&quot;: &quot;Medium&quot;,
+    &quot;AlertType&quot;: &quot;[REDACTED]_e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7&quot;,
+    &quot;CompromisedEntity&quot;: &quot;&quot;,
+    &quot;ConfidenceLevel&quot;: &quot;&quot;,
+    &quot;ConfidenceScore&quot;: null,
+    &quot;Description&quot;: &quot;Detects Kerberos service ticket requests (4769) for non-computer service accounts where the ticket was issued with RC4 encryption (0x17 or 0x18). Telemetry 4769 is forwarded by WEC22/AMA into the Event table through the DCR ForwardedEvents filter. A real 4769 0x17 event for the lab SPN account was observed on 2026-12-28 and the rule is linked to SCN-AD-002 for validation.&quot;,
+    &quot;DisplayName&quot;: &quot;Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)&quot;,
+    &quot;EndTime&quot;: &quot;2026-12-29T16:30:36.2767251Z&quot;,
+    &quot;Entities&quot;: &quot;[{\&quot;$id\&quot;:\&quot;3\&quot;,\&quot;Name\&quot;:\&quot;[REDACTED_UPN]\&quot;,\&quot;UPNSuffix\&quot;:\&quot;AD.HDV.TEST\&quot;,\&quot;IsDomainJoined\&quot;:true,\&quot;Type\&quot;:\&quot;account\&quot;,\&quot;UserPrincipalName\&quot;:\&quot;[REDACTED_UPN]\&quot;,\&quot;AccountName\&quot;:\&quot;Administrator\&quot;},{\&quot;$id\&quot;:\&quot;4\&quot;,\&quot;Address\&quot;:\&quot;::1\&quot;,\&quot;Type\&quot;:\&quot;ip\&quot;},{\&quot;$id\&quot;:\&quot;5\&quot;,\&quot;HostName\&quot;:\&quot;DC01.ad.hdv.test\&quot;,\&quot;Type\&quot;:\&quot;host\&quot;}]&quot;,
+    &quot;ExtendedLinks&quot;: &quot;&quot;,
+    &quot;ExtendedProperties&quot;: &quot;{\&quot;Query Period\&quot;:\&quot;00:10:00\&quot;,\&quot;Trigger Operator\&quot;:\&quot;GreaterThan\&quot;,\&quot;Trigger Threshold\&quot;:\&quot;0\&quot;,\&quot;Correlation Id\&quot;:\&quot;[REDACTED_GUID]\&quot;,\&quot;Search Query Results Overall Count\&quot;:\&quot;1\&quot;,\&quot;Data Sources\&quot;:\&quot;[\\\&quot;law-hdv-lab-fr\\\&quot;]\&quot;,\&quot;Query\&quot;:\&quot;// The query_now parameter represents the time (in UTC) at which the scheduled analytics rule ran to produce this alert.\\nset query_now = datetime(2026-12-29T16:30:36.2767251Z);\\nHDV_NormalizeWindowsEvent()\\n| where EventID == 4769\\n| extend TicketEncryptionType = tolower(tostring(TicketEncryptionType))\\n| where TicketEncryptionType in (\\\&quot;0x17\\\&quot;, \\\&quot;0x18\\\&quot;)\\n| where isnotempty(ServiceName)\\n| where ServiceName !endswith \\\&quot;$\\\&quot; and ServiceName !~ \\\&quot;krbtgt\\\&quot;\\n| where TargetUserName !endswith \\\&quot;$\\\&quot;\\n| summarize RequestCount = count(), Services = make_set(ServiceName, 50),\\n    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\\n    by TargetUserName, IpAddress, Computer\&quot;,\&quot;Query Start Time UTC\&quot;:\&quot;2026-12-29 16:20:36Z\&quot;,\&quot;Query End Time UTC\&quot;:\&quot;2026-12-29 16:30:37Z\&quot;,\&quot;Custom Details\&quot;:\&quot;{\\n  \\\&quot;RequestCount\\\&quot;: [\\n    \\\&quot;1\\\&quot;\\n  ],\\n  \\\&quot;Services\\\&quot;: [\\n    \\\&quot;[\\\\\\\&quot;svc-hdv-spn\\\\\\\&quot;]\\\&quot;\\n  ]\\n}\&quot;,\&quot;Analytic Rule Ids\&quot;:\&quot;[\\\&quot;e1393a86-fd07-44aa-b89a-2b6b0cbb4dd7\\\&quot;]\&quot;,\&quot;Event Grouping\&quot;:\&quot;SingleAlert\&quot;,\&quot;Analytic Rule Name\&quot;:\&quot;Kerberos service ticket requested with RC4 encryption (possible Kerberoasting)\&quot;,\&quot;ProcessedBySentinel\&quot;:\&quot;True\&quot;,\&quot;Alert generation status\&quot;:\&quot;Full alert created\&quot;}&quot;,
+    &quot;IsIncident&quot;: false,
+    &quot;ProcessingEndTime&quot;: &quot;2026-12-29T16:35:37.1679637Z&quot;,
+    &quot;ProductComponentName&quot;: &quot;Scheduled Alerts&quot;,
+    &quot;ProductName&quot;: &quot;Azure Sentinel&quot;,
+    &quot;ProviderName&quot;: &quot;ASI Scheduled Alerts&quot;,
+    &quot;RemediationSteps&quot;: &quot;&quot;,
+    &quot;ResourceId&quot;: &quot;&quot;,
+    &quot;SourceComputerId&quot;: &quot;&quot;,
+    &quot;SourceSystem&quot;: &quot;Detection&quot;,
+    &quot;StartTime&quot;: &quot;2026-12-29T16:20:36.2767251Z&quot;,
+    &quot;Status&quot;: &quot;New&quot;,
+    &quot;SubTechniques&quot;: &quot;&quot;,
+    &quot;SystemAlertId&quot;: &quot;8ecb9928-2a28-4a18-2fe8-e3f2a7361581&quot;,
+    &quot;Tactics&quot;: &quot;CredentialAccess&quot;,
+    &quot;Techniques&quot;: &quot;[\&quot;T1558\&quot;]&quot;,
+    &quot;TenantId&quot;: &quot;[REDACTED]&quot;,
+    &quot;TimeGenerated&quot;: &quot;2026-12-29T16:35:38.9680091Z&quot;,
+    &quot;Type&quot;: &quot;SecurityAlert&quot;,
+    &quot;VendorName&quot;: &quot;Microsoft&quot;,
+    &quot;VendorOriginalId&quot;: &quot;[REDACTED_GUID]&quot;,
+    &quot;WorkspaceResourceGroup&quot;: &quot;rg-hdv-lab&quot;,
+    &quot;WorkspaceSubscriptionId&quot;: &quot;[REDACTED]&quot;
+  }
+]</pre>
+<h3>Incident checks (separate from verdict)</h3><table><thead><tr><th>Detection</th><th>Expected</th><th>Status</th><th>Reason</th><th>Alert</th><th>Incident</th><th>Detail</th></tr></thead><tbody>
+<tr><td><code>DET-AD-002</code></td><td>True</td><td class="PASS">PASS</td><td><code>-</code></td><td>dc10d999-38bf-3da4-8c13-1e7a4d717c3f</td><td>11</td><td>incident contains the correlated alert</td></tr>
+</tbody></table>
+<h2>Maturity derived from evidence</h2>
+<table><thead><tr><th>Detection</th><th>Version</th><th>Status</th><th>Linked scenarios</th><th>Maturity</th></tr></thead><tbody>
+<tr><td><code>DET-AD-001</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-001</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-AD-002</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-002</td><td><strong>validated</strong></td></tr>
+<tr><td><code>DET-AD-003</code></td><td>0.1.0</td><td>ready</td><td>SCN-AD-003</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-AZ-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-ENTRA-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-ENTRA-002</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-HYB-001</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+<tr><td><code>DET-HYB-002</code></td><td>0.1.0</td><td>draft</td><td>-</td><td><strong>unvalidated</strong></td></tr>
+</tbody></table>
+<h2>ATT&amp;CK coverage</h2>
+<table><thead><tr><th>Technique</th><th>Tactic</th><th>Score</th><th>Comment</th></tr></thead><tbody>
+<tr><td><code>T1003.006</code></td><td>CredentialAccess</td><td>0</td><td>DET-AD-001 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1078.004</code></td><td>DefenseEvasion</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>InitialAccess</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>Persistence</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1078.004</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-HYB-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098</code></td><td>Persistence</td><td>0</td><td>DET-AD-003 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1098</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-AD-003 · maturity=unvalidated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1098.001</code></td><td>Persistence</td><td>0</td><td>DET-ENTRA-001 · maturity=unvalidated · version=0.1.0 · status=draft; DET-HYB-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.001</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-ENTRA-001 · maturity=unvalidated · version=0.1.0 · status=draft; DET-HYB-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.003</code></td><td>Persistence</td><td>0</td><td>DET-ENTRA-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1098.003</code></td><td>PrivilegeEscalation</td><td>0</td><td>DET-ENTRA-002 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+<tr><td><code>T1558.003</code></td><td>CredentialAccess</td><td>2</td><td>DET-AD-002 · maturity=validated · version=0.1.0 · status=ready</td></tr>
+<tr><td><code>T1685.002</code></td><td>DefenseEvasion</td><td>0</td><td>DET-AZ-001 · maturity=unvalidated · version=0.1.0 · status=draft</td></tr>
+</tbody></table>
+</body></html>

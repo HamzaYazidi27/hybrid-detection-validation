@@ -1,0 +1,14 @@
+=== 20261229T164150Z-42c076 ===
+run=20261229T164150Z-42c076 verdict=PASS reason=-
+  DET-AD-002: PASS reason=- L1 raw telemetry, L2 rule query and L3 correlated alert all matched
+  report=/var/folders/xd/sr16bk0d3wld5s2wf8jllv2w0000gn/T/tmp2hfa2l6g/out/run-20261229T164150Z-42c076.md /var/folders/xd/sr16bk0d3wld5s2wf8jllv2w0000gn/T/tmp2hfa2l6g/out/run-20261229T164150Z-42c076.html
+
+=== 20261229T164214Z-3b9e48 ===
+run=20261229T164214Z-3b9e48 verdict=PASS reason=-
+  DET-AD-003: PASS reason=- L1 raw telemetry, L2 rule query and L3 correlated alert all matched
+  report=/var/folders/xd/sr16bk0d3wld5s2wf8jllv2w0000gn/T/tmpa9vmqgvl/out/run-20261229T164214Z-3b9e48.md /var/folders/xd/sr16bk0d3wld5s2wf8jllv2w0000gn/T/tmpa9vmqgvl/out/run-20261229T164214Z-3b9e48.html
+
+=== 20261229T171035Z-5b1168 ===
+run=20261229T171035Z-5b1168 verdict=PASS reason=-
+  DET-AD-003: PASS reason=- L1 raw telemetry, L2 rule query and L3 correlated alert all matched
+  report=/var/folders/xd/sr16bk0d3wld5s2wf8jllv2w0000gn/T/tmpfgjdfciz/out/run-20261229T171035Z-5b1168.md /var/folders/xd/sr16bk0d3wld5s2wf8jllv2w0000gn/T/tmpfgjdfciz/out/run-20261229T171035Z-5b1168.html
