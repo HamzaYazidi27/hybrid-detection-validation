@@ -297,8 +297,9 @@ $startedUtc = Get-HdvUtcNow
 $granted = $false
 try {
     $credential = Resolve-HdvReplicationCredential -Domain $domain -Account $ReplicationAccount
+    $sidIdentity = New-Object System.Security.Principal.SecurityIdentifier($sid)
     foreach ($guid in $script:ReplicationGuids) {
-        $rule = New-Object System.DirectoryServices.ActiveDirectoryAccessRule($sid, [System.DirectoryServices.ActiveDirectoryRights]::ExtendedRight, [System.Security.AccessControl.AccessControlType]::Allow, [Guid]$guid, [System.DirectoryServices.ActiveDirectorySecurityInheritance]::None)
+        $rule = New-Object System.DirectoryServices.ActiveDirectoryAccessRule($sidIdentity, [System.DirectoryServices.ActiveDirectoryRights]::ExtendedRight, [System.Security.AccessControl.AccessControlType]::Allow, [Guid]$guid, [System.DirectoryServices.ActiveDirectorySecurityInheritance]::None)
         $acl.AddAccessRule($rule)
     }
     Set-Acl -Path $aclPath -AclObject $acl -ErrorAction Stop
@@ -316,7 +317,8 @@ try {
     }
 
     if ($drsMethod -eq 'get-adreplaccount') {
-        $null = Get-ADReplAccount -SamAccountName $ReplicationAccount -Server $dcFqdn -Credential $credential -ErrorAction Stop
+        # -Properties Secrets avoids the LAPS property set, which makes DSInternals replicate the whole schema partition (denied for a domain-only DCSync account).
+        $null = Get-ADReplAccount -SamAccountName $ReplicationAccount -Server $dcFqdn -Credential $credential -Properties Secrets -ErrorAction Stop
     }
     else {
         $null = Sync-ADObject -Object $domain.DistinguishedName -Source $dcFqdn -Destination $dcFqdn -Credential $credential -ErrorAction Stop
