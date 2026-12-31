@@ -211,9 +211,16 @@ function Set-Acl {
 }
 
 function New-Object {
+    if ([string]$args[0] -eq 'System.Security.Principal.SecurityIdentifier') {
+        return [pscustomobject]@{ Value = [string]$args[1] }
+    }
     $ctor = $args[1]
+    $identity = $ctor[0]
+    if ($null -ne $identity -and $null -ne $identity.PSObject.Properties['Value']) {
+        $identity = $identity.Value
+    }
     return [pscustomobject]@{
-        IdentityReference = [string]$ctor[0]
+        IdentityReference = [string]$identity
         ActiveDirectoryRights = [int]$ctor[1]
         ObjectType = (([Guid]$ctor[3]).ToString())
         AccessControlType = [string]$ctor[2]
@@ -225,7 +232,7 @@ __DRS_BLOCK__
 
 DRS_REPL = r"""
 function Get-ADReplAccount {
-    [CmdletBinding()] param([object[]] $SamAccountName, [string] $Server, [object] $Credential)
+    [CmdletBinding()] param([object[]] $SamAccountName, [string] $Server, [object] $Credential, [object[]] $Properties)
     $s = Get-FakeState
     Add-FakeLog "Get-ADReplAccount $($SamAccountName -join ',') $Server"
     if ($s.options.failDrs) { throw 'fake Get-ADReplAccount failure' }
