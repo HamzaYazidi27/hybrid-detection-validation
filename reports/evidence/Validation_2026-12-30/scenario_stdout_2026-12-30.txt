@@ -1,0 +1,1 @@
+dcsync=true; replication_account=hdv-repl; domain=ad.hdv.test; domain_controller=DC01.ad.hdv.test; method=get-adreplaccount; aces_granted=3; started_utc=2026-12-30T16:48:38Z; finished_utc=2026-12-30T16:48:42Z

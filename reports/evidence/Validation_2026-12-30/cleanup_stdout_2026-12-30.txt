@@ -1,0 +1,1 @@
+removed=3; remaining=0; replication_account=hdv-repl; domain=ad.hdv.test; started_utc=2026-12-30T16:49:50Z; finished_utc=2026-12-30T16:49:50Z

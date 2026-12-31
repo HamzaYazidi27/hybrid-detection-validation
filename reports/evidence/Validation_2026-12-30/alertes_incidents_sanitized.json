@@ -1,0 +1,185 @@
+{
+  "source": "Log Analytics SecurityAlert + SecurityIncident (lecture seule 2026-12-30)",
+  "redaction": "Préfixe workspace de AlertType remplacé; SID, GUID techniques secondaires (corrélation, LogonGuid, sourceHealthServiceId, VendorOriginalId) et identifiants internes d'incident masqués; URLs supprimées; IDs d'alerte et de règle conservés; aucun tenant/subscription/workspace ID, UPN, e-mail ni IP publique.",
+  "alerts": [
+    {
+      "SystemAlertId": "7378bb70-f822-cb49-d0be-c19a4dd0dcbb",
+      "AlertName": "DCSync replication by a non-DC principal or unattributed connector",
+      "DisplayName": "DCSync replication by a non-DC principal or unattributed connector",
+      "AlertSeverity": "High",
+      "Description": "Detects Active Directory replication requests (4662 on the domainDNS object with the replication extended-right GUIDs) by principals that are not domain controllers, or by the Entra Connect connector account from a source that is not SYNC01. Source attribution joins each request to a 4624 LogonType 3 event on the same computer and logon ID. Watchlists HDV_DomainControllers and HDV_EntraConnect hold the expected principals; nothing is hard-coded. Telemetry 4662/4624 is forwarded by WEC22/AMA into the Event table through the DCR ForwardedEvents filters. Real 4662/4624 traffic was observed on 2026-12-28 and the rule is linked to SCN-AD-001 for validation.",
+      "ProviderName": "ASI Scheduled Alerts",
+      "AnalyticRuleId": "d8f7e449-3397-47bf-9f47-bc8ceb660ccf",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_d8f7e449-3397-47bf-9f47-bc8ceb660ccf",
+      "TimeGenerated": "2026-12-30T16:55:41.1806288Z",
+      "StartTime": "2026-12-29T16:50:36.2871932Z",
+      "EndTime": "2026-12-30T16:50:36.2871932Z",
+      "ProcessingEndTime": "2026-12-30T16:55:39.0080457Z",
+      "Status": "New",
+      "WorkspaceResourceGroup": "rg-hdv-lab",
+      "Tactics": "CredentialAccess",
+      "Techniques": [
+        "T1003"
+      ],
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "hdv-repl",
+          "Sid": "[REDACTED_SID]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ],
+      "CustomDetails": {
+        "Source": [
+          "172.27.60.31"
+        ],
+        "RequestsSecrets": [
+          "True"
+        ],
+        "Classification": [
+          "dcsync"
+        ],
+        "Severity": [
+          "High"
+        ]
+      },
+      "ExtendedProperties": {
+        "Query Period": "1.00:00:00",
+        "Query Start Time UTC": "2026-12-29 16:50:36Z",
+        "Query End Time UTC": "2026-12-30 16:50:37Z",
+        "Query now": "2026-12-30T16:50:36.2871932Z",
+        "Trigger Operator": "GreaterThan",
+        "Trigger Threshold": "0",
+        "Search Query Results Overall Count": "2",
+        "Data Sources": "[\"law-hdv-lab-fr\"]",
+        "Event Grouping": "SingleAlert",
+        "Analytic Rule Name": "DCSync replication by a non-DC principal or unattributed connector",
+        "Correlation Id": "[REDACTED_GUID]",
+        "VendorOriginalId": "[REDACTED_GUID]"
+      }
+    },
+    {
+      "SystemAlertId": "eba4fc2a-6ddf-d19b-eaf2-231e21861152",
+      "AlertName": "DCSync replication by a non-DC principal or unattributed connector",
+      "DisplayName": "DCSync replication by a non-DC principal or unattributed connector",
+      "AlertSeverity": "High",
+      "Description": "Detects Active Directory replication requests (4662 on the domainDNS object with the replication extended-right GUIDs) by principals that are not domain controllers, or by the Entra Connect connector account from a source that is not SYNC01. Source attribution joins each request to a 4624 LogonType 3 event on the same computer and logon ID. Watchlists HDV_DomainControllers and HDV_EntraConnect hold the expected principals; nothing is hard-coded. Telemetry 4662/4624 is forwarded by WEC22/AMA into the Event table through the DCR ForwardedEvents filters. Real 4662/4624 traffic was observed on 2026-12-28 and the rule is linked to SCN-AD-001 for validation.",
+      "ProviderName": "ASI Scheduled Alerts",
+      "AnalyticRuleId": "d8f7e449-3397-47bf-9f47-bc8ceb660ccf",
+      "AlertType": "[WORKSPACE_PREFIX_REDACTED]_d8f7e449-3397-47bf-9f47-bc8ceb660ccf",
+      "TimeGenerated": "2026-12-30T17:05:44.3169762Z",
+      "StartTime": "2026-12-29T17:00:36.2871932Z",
+      "EndTime": "2026-12-30T17:00:36.2871932Z",
+      "ProcessingEndTime": "2026-12-30T17:05:43.9220192Z",
+      "Status": "New",
+      "WorkspaceResourceGroup": "rg-hdv-lab",
+      "Tactics": "CredentialAccess",
+      "Techniques": [
+        "T1003"
+      ],
+      "Entities": [
+        {
+          "Type": "account",
+          "AccountName": "hdv-repl",
+          "Sid": "[REDACTED_SID]",
+          "IsDomainJoined": true
+        },
+        {
+          "Type": "host",
+          "HostName": "DC01.ad.hdv.test"
+        }
+      ],
+      "CustomDetails": {
+        "Source": [
+          "172.27.60.31"
+        ],
+        "RequestsSecrets": [
+          "True"
+        ],
+        "Classification": [
+          "dcsync"
+        ],
+        "Severity": [
+          "High"
+        ]
+      },
+      "ExtendedProperties": {
+        "Query Period": "1.00:00:00",
+        "Query Start Time UTC": "2026-12-29 17:00:36Z",
+        "Query End Time UTC": "2026-12-30 17:00:37Z",
+        "Query now": "2026-12-30T17:00:36.2871932Z",
+        "Trigger Operator": "GreaterThan",
+        "Trigger Threshold": "0",
+        "Search Query Results Overall Count": "2",
+        "Data Sources": "[\"law-hdv-lab-fr\"]",
+        "Event Grouping": "SingleAlert",
+        "Analytic Rule Name": "DCSync replication by a non-DC principal or unattributed connector",
+        "Correlation Id": "[REDACTED_GUID]",
+        "VendorOriginalId": "[REDACTED_GUID]"
+      }
+    }
+  ],
+  "incidents": [
+    {
+      "IncidentNumber": 15,
+      "ProviderIncidentId": "15",
+      "Title": "HDV account lifecycle event on DC01",
+      "Description": "Account lifecycle or security group change (4720/4722/4725/4728/4729/4771) on DC01.ad.hdv.test, forwarded via WEC22.",
+      "Severity": "Medium",
+      "Status": "New",
+      "Classification": "",
+      "ProviderName": "Microsoft XDR",
+      "CreatedTime": "2026-12-30T16:38:57.4033333Z",
+      "LastModifiedTime": "2026-12-30T16:49:16.9691726Z",
+      "FirstActivityTime": "2026-12-30T16:32:53Z",
+      "LastActivityTime": "2026-12-30T16:32:53Z",
+      "ClosedTime": null,
+      "RelatedAnalyticRuleIds": [
+        "f6324e69-f93b-45fb-b068-929fdad295a6"
+      ],
+      "AlertIds": [
+        "89a73c07-659a-5184-c262-52e42631c814",
+        "2037ebde-c453-9fca-569a-8b6d2f24ed97",
+        "dbf6ae84-f6dc-89f4-bfa8-7fae52870f70"
+      ],
+      "Tactics": [
+        "Persistence"
+      ],
+      "Techniques": [],
+      "AlertsCount": 3
+    },
+    {
+      "IncidentNumber": 16,
+      "ProviderIncidentId": "16",
+      "Title": "DCSync replication by a non-DC principal or unattributed connector",
+      "Description": "Detects Active Directory replication requests (4662 on the domainDNS object with the replication extended-right GUIDs) by principals that are not domain controllers, or by the Entra Connect connector account from a source that is not SYNC01. Source attribution joins each request to a 4624 LogonType 3 event on the same computer and logon ID. Watchlists HDV_DomainControllers and HDV_EntraConnect hold the expected principals; nothing is hard-coded. Telemetry 4662/4624 is forwarded by WEC22/AMA into the Event table through the DCR ForwardedEvents filters. Real 4662/4624 traffic was observed on 2026-12-28 and the rule is linked to SCN-AD-001 for validation.",
+      "Severity": "High",
+      "Status": "New",
+      "Classification": "",
+      "ProviderName": "Microsoft XDR",
+      "CreatedTime": "2026-12-30T16:55:48.8066667Z",
+      "LastModifiedTime": "2026-12-30T17:06:04.0328638Z",
+      "FirstActivityTime": "2026-12-29T16:50:36Z",
+      "LastActivityTime": "2026-12-30T17:00:36Z",
+      "ClosedTime": null,
+      "RelatedAnalyticRuleIds": [
+        "d8f7e449-3397-47bf-9f47-bc8ceb660ccf"
+      ],
+      "AlertIds": [
+        "7378bb70-f822-cb49-d0be-c19a4dd0dcbb",
+        "eba4fc2a-6ddf-d19b-eaf2-231e21861152"
+      ],
+      "Tactics": [
+        "CredentialAccess"
+      ],
+      "Techniques": [
+        "T1003"
+      ],
+      "AlertsCount": 2
+    }
+  ]
+}

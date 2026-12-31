@@ -1,0 +1,3 @@
+run=20261230T171838Z-8b4660 status=EVALUATED verdict=INCONCLUSIVE reason=ADAPTER_ERROR cleanup=SUCCEEDED lab_state=CLEAN
+  DET-AD-001: INCONCLUSIVE reason=ADAPTER_ERROR ingestion cap query failed: AdapterError: transport error: <urlopen error [Errno 61] Connection refused>
+  report=reports/output/run-20261230T171838Z-8b4660.md reports/output/run-20261230T171838Z-8b4660.html
